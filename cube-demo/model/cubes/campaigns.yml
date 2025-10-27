@@ -1,0 +1,101 @@
+cubes:
+  - name: campaigns
+    sql_table: medspa.campaigns
+    data_source: default
+    public: true
+
+    joins:
+      - name: appointments
+        sql: "{CUBE}.campaign_id = {appointments.campaign_id}"
+        relationship: one_to_many
+
+    dimensions:
+      - name: campaign_id
+        sql: campaign_id
+        type: number
+        primary_key: true
+        
+      - name: campaign_name
+        sql: campaign_name
+        type: string
+        
+      - name: channel
+        sql: channel
+        type: string
+        
+      - name: channel_group
+        sql: |
+          CASE 
+            WHEN channel IN ('Paid Search', 'Paid Social') THEN 'Paid'
+            WHEN channel IN ('Email', 'Social') THEN 'Owned'
+            WHEN channel = 'Referral' THEN 'Earned'
+            WHEN channel = 'Promotion' THEN 'Promotion'
+            ELSE 'Other'
+          END
+        type: string
+        
+      - name: start_date
+        sql: start_date
+        type: time
+        
+      - name: end_date
+        sql: end_date
+        type: time
+        
+      - name: budget
+        sql: budget
+        type: number
+      
+      # Subquery dimensions - aggregates from appointments
+      - name: total_revenue
+        sql: "{appointments.total_revenue}"
+        type: number
+        sub_query: true
+        
+      - name: unique_patients
+        sql: "{appointments.unique_patients}"
+        type: number
+        sub_query: true
+        
+      - name: appointment_count
+        sql: "{appointments.count}"
+        type: number
+        sub_query: true
+
+    measures:
+      - name: count
+        type: count
+        
+      - name: total_budget
+        sql: budget
+        type: sum
+        
+      - name: avg_revenue
+        sql: "{total_revenue}"
+        type: avg
+        
+      - name: avg_patients
+        sql: "{unique_patients}"
+        type: avg
+      
+      # CAC & ROI metrics
+      - name: cost_per_patient
+        sql: "budget / NULLIF({unique_patients}, 0)"
+        type: number
+        title: "Customer Acquisition Cost (CAC)"
+        
+      - name: roi
+        sql: "({total_revenue} - budget) / NULLIF(budget, 0)"
+        type: number
+        format: percent
+        title: "Return on Investment"
+        
+      - name: roas
+        sql: "{total_revenue} / NULLIF(budget, 0)"
+        type: number
+        title: "Return on Ad Spend"
+        
+      - name: ltv_cac_ratio
+        sql: "({total_revenue} / NULLIF({unique_patients}, 0)) / NULLIF(budget / NULLIF({unique_patients}, 0), 0)"
+        type: number
+        title: "LTV to CAC Ratio"

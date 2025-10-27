@@ -1,0 +1,52 @@
+# Python
+.python-version
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+dist/
+build/
+
+# Cube
+docker-compose.yml
+
+# Environment
+.env
+.env.local
+
+secrets.toml
+
+# Vector stores
+vectorstore.pkl/
+*.pkl
+
+# Cube
+cube/.env
+cube/node_modules/
+
+# Data
+mock_medspa_data/*.parquet
+mock_medspa_data/*.csv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Metabase
+metabase.db/

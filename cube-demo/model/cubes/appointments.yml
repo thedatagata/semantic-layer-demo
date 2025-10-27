@@ -1,0 +1,142 @@
+cubes:
+  - name: appointments
+    sql_table: medspa.appointments
+    data_source: default
+    public: true
+
+    joins:
+      - name: patients
+        sql: "{CUBE}.patient_id = {patients.patient_id}"
+        relationship: many_to_one
+        
+      - name: services
+        sql: "{CUBE}.service_id = {services.service_id}"
+        relationship: many_to_one
+        
+      - name: providers
+        sql: "{CUBE}.provider_id = {providers.provider_id}"
+        relationship: many_to_one
+        
+      - name: locations
+        sql: "{CUBE}.location_id = {locations.location_id}"
+        relationship: many_to_one
+        
+      - name: campaigns
+        sql: "{CUBE}.campaign_id = {campaigns.campaign_id}"
+        relationship: many_to_one
+
+    dimensions:
+      - name: appointment_id
+        sql: appointment_id
+        type: number
+        primary_key: true
+        
+      - name: appointment_date
+        sql: appointment_date
+        type: time
+        
+      - name: status
+        sql: status
+        type: string
+        
+      - name: has_discount
+        sql: "CASE WHEN discount_percent > 0 THEN 'Yes' ELSE 'No' END"
+        type: string
+        
+      - name: basket_size
+        sql: |
+          CASE 
+            WHEN units_purchased = 1 THEN 'Single'
+            WHEN units_purchased <= 3 THEN 'Small'
+            ELSE 'Large'
+          END
+        type: string
+        
+      # Patient dimensions
+      - name: patient_age_group
+        sql: "{patients.age_group}"
+        type: string
+        
+      - name: patient_gender
+        sql: "{patients.gender}"
+        type: string
+        
+      - name: patient_referral_channel
+        sql: "{patients.referral_channel}"
+        type: string
+        
+      # Service dimensions
+      - name: service_name
+        sql: "{services.service_name}"
+        type: string
+        
+      - name: service_category
+        sql: "{services.category}"
+        type: string
+        
+      - name: service_price_tier
+        sql: "{services.price_tier}"
+        type: string
+        
+      # Provider dimensions
+      - name: provider_name
+        sql: "{providers.provider_name}"
+        type: string
+        
+      - name: provider_role
+        sql: "{providers.role}"
+        type: string
+        
+      # Location dimensions
+      - name: location_name
+        sql: "{locations.location_name}"
+        type: string
+        
+      - name: location_city
+        sql: "{locations.city}"
+        type: string
+        
+      # Campaign dimensions
+      - name: campaign_name
+        sql: "{campaigns.campaign_name}"
+        type: string
+        
+      - name: campaign_channel
+        sql: "{campaigns.channel}"
+        type: string
+        
+      - name: campaign_channel_group
+        sql: "{campaigns.channel_group}"
+        type: string
+
+    measures:
+      - name: count
+        type: count
+        
+      - name: total_revenue
+        sql: revenue
+        type: sum
+        
+      - name: avg_revenue
+        sql: revenue
+        type: avg
+        
+      - name: total_units
+        sql: units_purchased
+        type: sum
+        
+      - name: avg_units
+        sql: units_purchased
+        type: avg
+        
+      - name: avg_discount
+        sql: discount_percent
+        type: avg
+        
+      - name: total_discount
+        sql: "{services.base_price} * units_purchased * (discount_percent / 100)"
+        type: sum
+        
+      - name: gross_revenue
+        sql: "revenue + ({services.base_price} * units_purchased * (discount_percent / 100))"
+        type: sum

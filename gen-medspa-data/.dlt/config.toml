@@ -1,0 +1,11 @@
+
+
+[runtime]
+log_level="INFO"
+dlthub_telemetry = true
+
+[pipeline]
+loader_file_format="parquet"  # Use parquet format for all loads
+
+[destination.filesystem]
+bucket_url = "s3://gata-feed-bucket/medspa_demo/"

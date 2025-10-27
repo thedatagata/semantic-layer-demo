@@ -1,0 +1,66 @@
+cubes:
+  - name: services
+    sql_table: medspa.services
+    data_source: default
+    public: true
+
+    joins:
+      - name: appointments
+        sql: "{CUBE}.service_id = {appointments.service_id}"
+        relationship: one_to_many
+
+    dimensions:
+      - name: service_id
+        sql: service_id
+        type: number
+        primary_key: true
+        
+      - name: service_name
+        sql: service_name
+        type: string
+        
+      - name: category
+        sql: category
+        type: string
+        
+      - name: base_price
+        sql: base_price
+        type: number
+        
+      - name: price_tier
+        sql: |
+          CASE 
+            WHEN base_price < 200 THEN 'Budget'
+            WHEN base_price < 500 THEN 'Mid-Tier'
+            WHEN base_price < 1000 THEN 'Premium'
+            ELSE 'Luxury'
+          END
+        type: string
+      
+      # Subquery dimensions - aggregates from appointments
+      - name: total_revenue
+        sql: "{appointments.total_revenue}"
+        type: number
+        sub_query: true
+        
+      - name: unique_patients
+        sql: "{appointments.unique_patients}"
+        type: number
+        sub_query: true
+        
+      - name: appointment_count
+        sql: "{appointments.count}"
+        type: number
+        sub_query: true
+
+    measures:
+      - name: count
+        type: count
+        
+      - name: avg_revenue
+        sql: "{total_revenue}"
+        type: avg
+        
+      - name: avg_patients
+        sql: "{unique_patients}"
+        type: avg

@@ -1,0 +1,65 @@
+cubes:
+  - name: providers
+    sql_table: medspa.providers
+    data_source: default
+    public: true
+
+    joins:
+      - name: appointments
+        sql: "{CUBE}.provider_id = {appointments.provider_id}"
+        relationship: one_to_many
+
+    dimensions:
+      - name: provider_id
+        sql: provider_id
+        type: number
+        primary_key: true
+        
+      - name: provider_name
+        sql: provider_name
+        type: string
+        
+      - name: role
+        sql: role
+        type: string
+        
+      - name: specialties
+        sql: specialties
+        type: string
+      
+      # Subquery dimensions - aggregates from appointments
+      - name: total_revenue
+        sql: "{appointments.total_revenue}"
+        type: number
+        sub_query: true
+        
+      - name: unique_patients
+        sql: "{appointments.unique_patients}"
+        type: number
+        sub_query: true
+        
+      - name: appointment_count
+        sql: "{appointments.count}"
+        type: number
+        sub_query: true
+        
+      - name: unique_services_offered
+        sql: "{appointments.unique_services}"
+        type: number
+        sub_query: true
+
+    measures:
+      - name: count
+        type: count
+        
+      - name: avg_revenue
+        sql: "{total_revenue}"
+        type: avg
+        
+      - name: avg_patients
+        sql: "{unique_patients}"
+        type: avg
+        
+      - name: avg_services_per_provider
+        sql: "{unique_services_offered}"
+        type: avg
