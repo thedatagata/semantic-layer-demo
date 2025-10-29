@@ -3,6 +3,129 @@ cubes:
     sql_table: medspa.appointments
     data_source: default
     public: true
+    
+    # Keep all existing pre-aggregations
+    pre_aggregations:
+      # Provider performance
+      - name: by_provider
+        measures:
+          - count
+          - total_revenue
+          - avg_revenue
+          - total_units
+        dimensions:
+          - provider_name
+          - provider_role
+        external: false
+      
+      # Service performance  
+      - name: by_service
+        measures:
+          - count
+          - total_revenue
+          - avg_revenue
+        dimensions:
+          - service_name
+          - service_category
+          - service_price_tier
+        external: false
+      
+      # Location performance
+      - name: by_location
+        measures:
+          - count
+          - total_revenue
+          - avg_revenue
+        dimensions:
+          - location_name
+          - location_city
+        external: false
+      
+      # Campaign performance
+      - name: by_campaign
+        measures:
+          - count
+          - total_revenue
+          - avg_discount
+        dimensions:
+          - campaign_name
+          - campaign_channel
+          - campaign_channel_group
+        external: false
+      
+      # Time series - daily
+      - name: by_date
+        measures:
+          - count
+          - total_revenue
+          - avg_revenue
+        time_dimension: appointment_date
+        granularity: day
+        partition_granularity: month
+        external: false
+        
+      # Patient demographics
+      - name: by_patient_demographics
+        measures:
+          - count
+          - total_revenue
+        dimensions:
+          - patient_age_group
+          - patient_gender
+          - patient_referral_channel
+        external: false
+      
+      # Provider + Service drilldown
+      - name: by_provider_and_service
+        measures:
+          - count
+          - total_revenue
+          - avg_revenue
+        dimensions:
+          - provider_name
+          - service_name
+          - service_category
+        external: false
+      
+      # Location + Provider drilldown
+      - name: by_location_and_provider
+        measures:
+          - count
+          - total_revenue
+        dimensions:
+          - location_name
+          - provider_name
+        external: false
+      
+      # NEW: ICP Analysis
+      - name: by_service_icp
+        measures:
+          - count
+          - total_revenue
+          - unique_patients
+          - avg_patient_clv
+          - high_value_patients
+        dimensions:
+          - service_name
+          - service_category
+          - patient_age_group
+          - patient_gender
+          - patient_referral_channel
+        external: false
+      
+      # NEW: Provider capacity analysis
+      - name: by_provider_capacity
+        measures:
+          - count
+          - total_revenue
+          - provider_utilization_hours
+          - revenue_per_provider_hour
+        dimensions:
+          - provider_name
+          - service_category
+        time_dimension: appointment_date
+        granularity: month
+        external: false
 
     joins:
       - name: patients
@@ -64,6 +187,42 @@ cubes:
       - name: patient_referral_channel
         sql: "{patients.referral_channel}"
         type: string
+      
+      # NEW: Patient value tier
+      - name: patient_clv_tier
+        sql: |
+          CASE 
+            WHEN (SELECT SUM(a.revenue) 
+                  FROM medspa.appointments a 
+                  WHERE a.patient_id = {CUBE}.patient_id 
+                  AND a.status = 'Completed') >= 5000 THEN 'Platinum (5K+)'
+            WHEN (SELECT SUM(a.revenue) 
+                  FROM medspa.appointments a 
+                  WHERE a.patient_id = {CUBE}.patient_id 
+                  AND a.status = 'Completed') >= 2500 THEN 'Gold (2.5K-5K)'
+            WHEN (SELECT SUM(a.revenue) 
+                  FROM medspa.appointments a 
+                  WHERE a.patient_id = {CUBE}.patient_id 
+                  AND a.status = 'Completed') >= 1000 THEN 'Silver (1K-2.5K)'
+            ELSE 'Bronze (<1K)'
+          END
+        type: string
+        title: "Patient CLV Tier"
+      
+      # NEW: First visit with this service?
+      - name: is_first_service_visit
+        sql: |
+          CASE 
+            WHEN appointment_date = (
+              SELECT MIN(a.appointment_date)
+              FROM medspa.appointments a
+              WHERE a.patient_id = {CUBE}.patient_id
+              AND a.service_id = {CUBE}.service_id
+              AND a.status = 'Completed'
+            ) THEN 'Yes'
+            ELSE 'No'
+          END
+        type: string
         
       # Service dimensions
       - name: service_name
@@ -112,31 +271,135 @@ cubes:
     measures:
       - name: count
         type: count
+        drill_members:
+          - appointment_id
+          - appointment_date
+          - service_name
+          - provider_name
+          - location_name
+          - status
+        
+      - name: unique_patients
+        sql: "{CUBE}.patient_id"
+        type: count_distinct
+        
+      - name: unique_services
+        sql: "{CUBE}.service_id"
+        type: count_distinct
         
       - name: total_revenue
-        sql: revenue
+        sql: "{CUBE}.revenue"
         type: sum
+        drill_members:
+          - appointment_id
+          - service_name
+          - service_category
+          - provider_name
+          - location_name
         
       - name: avg_revenue
-        sql: revenue
+        sql: "{CUBE}.revenue"
         type: avg
+        drill_members:
+          - service_name
+          - provider_name
+          - location_name
+        
+      # Normalized metrics for fair comparisons
+      - name: revenue_per_appointment
+        sql: "{total_revenue} / NULLIF({count}, 0)"
+        type: number
+        title: "Revenue per Appointment"
+        description: "Average revenue generated per appointment visit"
         
       - name: total_units
-        sql: units_purchased
+        sql: "{CUBE}.units_purchased"
         type: sum
         
       - name: avg_units
-        sql: units_purchased
+        sql: "{CUBE}.units_purchased"
         type: avg
         
       - name: avg_discount
-        sql: discount_percent
+        sql: "{CUBE}.discount_percent"
         type: avg
         
       - name: total_discount
-        sql: "{services.base_price} * units_purchased * (discount_percent / 100)"
+        sql: "{services.base_price} * {CUBE}.units_purchased * ({CUBE}.discount_percent / 100)"
         type: sum
         
       - name: gross_revenue
-        sql: "revenue + ({services.base_price} * units_purchased * (discount_percent / 100))"
+        sql: "{CUBE}.revenue + ({services.base_price} * {CUBE}.units_purchased * ({CUBE}.discount_percent / 100))"
         type: sum
+        drill_members:
+          - service_name
+          - provider_name
+          - location_name
+      
+      # NEW: ICP & CLV Metrics
+      - name: avg_patient_clv
+        sql: |
+          (SELECT SUM(a.revenue)
+           FROM medspa.appointments a
+           WHERE a.patient_id = {CUBE}.patient_id
+           AND a.status = 'Completed')
+        type: avg
+        title: "Average Patient CLV"
+        description: "Average lifetime value of patients using this service"
+      
+      - name: high_value_patients
+        sql: "{CUBE}.patient_id"
+        type: count_distinct
+        filters:
+          - sql: |
+              (SELECT SUM(a.revenue)
+               FROM medspa.appointments a
+               WHERE a.patient_id = {CUBE}.patient_id
+               AND a.status = 'Completed') >= 2500
+        title: "Count of High-Value Patients (CLV > $2.5K)"
+      
+      - name: high_value_patient_pct
+        sql: "100.0 * {high_value_patients} / NULLIF({unique_patients}, 0)"
+        type: number
+        format: percent
+        title: "% High-Value Patients"
+      
+      # NEW: First-time patient metrics
+      - name: new_patients_acquired
+        sql: "{CUBE}.patient_id"
+        type: count_distinct
+        filters:
+          - sql: "{CUBE}.is_first_service_visit = 'Yes'"
+        title: "New Patients Acquired for Service"
+      
+      - name: revenue_from_new_patients
+        sql: "{CUBE}.revenue"
+        type: sum
+        filters:
+          - sql: "{CUBE}.is_first_service_visit = 'Yes'"
+      
+      # NEW: Provider capacity metrics
+      - name: provider_utilization_hours
+        sql: "{services.duration_minutes} / 60.0"
+        type: sum
+        filters:
+          - sql: "{CUBE}.status = 'Completed'"
+        title: "Provider Hours Worked"
+      
+      - name: revenue_per_provider_hour
+        sql: "{total_revenue} / NULLIF({provider_utilization_hours}, 0)"
+        type: number
+        title: "Revenue per Provider Hour"
+      
+      - name: no_show_count
+        type: count
+        filters:
+          - sql: "{CUBE}.status = 'No-Show'"
+      
+      - name: completion_rate
+        sql: |
+          100.0 * SUM(CASE WHEN status = 'Completed' THEN 1 ELSE 0 END) / 
+          NULLIF(COUNT(*), 0)
+        type: number
+        format: percent
+        title: "Completion Rate %"

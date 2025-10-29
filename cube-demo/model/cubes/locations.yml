@@ -34,31 +34,7 @@ cubes:
       - name: location_age_months
         sql: "ROUND((CURRENT_DATE - opened_date::date) / 30.0, 1)"
         type: number
-      
-      # Subquery dimensions - aggregates from appointments
-      - name: total_revenue
-        sql: "{appointments.total_revenue}"
-        type: number
-        sub_query: true
-        
-      - name: unique_patients
-        sql: "{appointments.unique_patients}"
-        type: number
-        sub_query: true
-        
-      - name: appointment_count
-        sql: "{appointments.count}"
-        type: number
-        sub_query: true
 
     measures:
       - name: count
         type: count
-        
-      - name: avg_revenue
-        sql: "{total_revenue}"
-        type: avg
-        
-      - name: avg_patients
-        sql: "{unique_patients}"
-        type: avg

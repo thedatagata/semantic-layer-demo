@@ -4,11 +4,6 @@ cubes:
     data_source: default
     public: true
 
-    joins:
-      - name: appointments
-        sql: "{CUBE}.campaign_id = {appointments.campaign_id}"
-        relationship: one_to_many
-
     dimensions:
       - name: campaign_id
         sql: campaign_id
@@ -45,22 +40,6 @@ cubes:
       - name: budget
         sql: budget
         type: number
-      
-      # Subquery dimensions - aggregates from appointments
-      - name: total_revenue
-        sql: "{appointments.total_revenue}"
-        type: number
-        sub_query: true
-        
-      - name: unique_patients
-        sql: "{appointments.unique_patients}"
-        type: number
-        sub_query: true
-        
-      - name: appointment_count
-        sql: "{appointments.count}"
-        type: number
-        sub_query: true
 
     measures:
       - name: count
@@ -69,33 +48,41 @@ cubes:
       - name: total_budget
         sql: budget
         type: sum
+        drill_members:
+          - campaign_name
+          - channel
+          - budget
         
-      - name: avg_revenue
-        sql: "{total_revenue}"
-        type: avg
-        
-      - name: avg_patients
-        sql: "{unique_patients}"
-        type: avg
-      
-      # CAC & ROI metrics
-      - name: cost_per_patient
-        sql: "budget / NULLIF({unique_patients}, 0)"
+      # Campaign revenue (calculated via SQL subquery)
+      - name: total_campaign_revenue
+        sql: |
+          (SELECT COALESCE(SUM(a.revenue), 0)
+           FROM medspa.appointments a 
+           WHERE a.campaign_id = {CUBE}.campaign_id 
+           AND a.status = 'Completed')
         type: number
-        title: "Customer Acquisition Cost (CAC)"
         
+      - name: unique_patients
+        sql: |
+          (SELECT COUNT(DISTINCT a.patient_id)
+           FROM medspa.appointments a 
+           WHERE a.campaign_id = {CUBE}.campaign_id 
+           AND a.status = 'Completed')
+        type: number
+        
+      # Marketing ROI metrics
       - name: roi
-        sql: "({total_revenue} - budget) / NULLIF(budget, 0)"
+        sql: "({total_campaign_revenue} - {total_budget}) / NULLIF({total_budget}, 0) * 100"
         type: number
         format: percent
-        title: "Return on Investment"
+        title: "Return on Investment %"
         
       - name: roas
-        sql: "{total_revenue} / NULLIF(budget, 0)"
+        sql: "{total_campaign_revenue} / NULLIF({total_budget}, 0)"
         type: number
         title: "Return on Ad Spend"
         
-      - name: ltv_cac_ratio
-        sql: "({total_revenue} / NULLIF({unique_patients}, 0)) / NULLIF(budget / NULLIF({unique_patients}, 0), 0)"
+      - name: cost_per_acquisition
+        sql: "{total_budget} / NULLIF({unique_patients}, 0)"
         type: number
-        title: "LTV to CAC Ratio"
+        title: "Cost per Customer"

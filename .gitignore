@@ -50,3 +50,7 @@ Thumbs.db
 
 # Metabase
 metabase.db/
+
+chroma_db/
+
+uv.lock

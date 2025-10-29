@@ -26,6 +26,10 @@ cubes:
       - name: base_price
         sql: base_price
         type: number
+
+      - name: duration_minutes
+        sql: duration_minutes
+        type: number
         
       - name: price_tier
         sql: |
@@ -36,31 +40,147 @@ cubes:
             ELSE 'Luxury'
           END
         type: string
-      
-      # Subquery dimensions - aggregates from appointments
-      - name: total_revenue
-        sql: "{appointments.total_revenue}"
-        type: number
-        sub_query: true
-        
-      - name: unique_patients
-        sql: "{appointments.unique_patients}"
-        type: number
-        sub_query: true
-        
-      - name: appointment_count
-        sql: "{appointments.count}"
-        type: number
-        sub_query: true
 
     measures:
       - name: count
         type: count
+      
+      # Revenue Metrics
+      - name: total_revenue
+        sql: |
+          (SELECT COALESCE(SUM(a.revenue), 0)
+           FROM medspa.appointments a
+           WHERE a.service_id = {CUBE}.service_id
+           AND a.status = 'Completed')
+        type: number
+        description: "Total revenue from this service via appointments"
         
-      - name: avg_revenue
-        sql: "{total_revenue}"
-        type: avg
+      - name: avg_revenue_per_appointment
+        sql: |
+          (SELECT AVG(a.revenue)
+           FROM medspa.appointments a
+           WHERE a.service_id = {CUBE}.service_id
+           AND a.status = 'Completed')
+        type: number
+        description: "Average revenue per appointment for this service"
+      
+      # Volume Metrics
+      - name: total_appointments
+        sql: |
+          (SELECT COUNT(*)
+           FROM medspa.appointments a
+           WHERE a.service_id = {CUBE}.service_id
+           AND a.status = 'Completed')
+        type: number
+        description: "Total appointments for this service"
+      
+      - name: unique_patients
+        sql: |
+          (SELECT COUNT(DISTINCT a.patient_id)
+           FROM medspa.appointments a
+           WHERE a.service_id = {CUBE}.service_id
+           AND a.status = 'Completed')
+        type: number
+        description: "Unique patients who received this service"
+      
+      # Customer Acquisition Metrics
+      - name: new_patient_appointments
+        sql: |
+          (SELECT COUNT(*)
+           FROM medspa.appointments a
+           WHERE a.service_id = {CUBE}.service_id
+           AND a.status = 'Completed'
+           AND a.appointment_date = (
+             SELECT MIN(a2.appointment_date)
+             FROM medspa.appointments a2
+             WHERE a2.patient_id = a.patient_id
+             AND a2.status = 'Completed'
+           ))
+        type: number
+        description: "Appointments where this was the patient's first service"
+      
+      - name: new_patient_revenue
+        sql: |
+          (SELECT COALESCE(SUM(a.revenue), 0)
+           FROM medspa.appointments a
+           WHERE a.service_id = {CUBE}.service_id
+           AND a.status = 'Completed'
+           AND a.appointment_date = (
+             SELECT MIN(a2.appointment_date)
+             FROM medspa.appointments a2
+             WHERE a2.patient_id = a.patient_id
+             AND a2.status = 'Completed'
+           ))
+        type: number
+        description: "Revenue from first-time patients"
+      
+      # Customer Lifetime Value Metrics
+      - name: avg_patient_clv
+        sql: |
+          (SELECT AVG(patient_revenue)
+           FROM (
+             SELECT 
+               a.patient_id,
+               SUM(a.revenue) as patient_revenue
+             FROM medspa.appointments a
+             WHERE a.service_id = {CUBE}.service_id
+             AND a.status = 'Completed'
+             GROUP BY a.patient_id
+           ) as patient_totals)
+        type: number
+        description: "Average lifetime value of patients using this service"
         
-      - name: avg_patients
-        sql: "{unique_patients}"
-        type: avg
+      - name: high_value_patients
+        sql: |
+          (SELECT COUNT(DISTINCT patient_id)
+           FROM (
+             SELECT 
+               a.patient_id,
+               SUM(a.revenue) as patient_revenue
+             FROM medspa.appointments a
+             WHERE a.service_id = {CUBE}.service_id
+             AND a.status = 'Completed'
+             GROUP BY a.patient_id
+             HAVING SUM(a.revenue) > 2500
+           ) as high_value)
+        type: number
+        description: "Count of patients with CLV > $2,500"
+      
+      - name: high_value_patient_pct
+        sql: "100.0 * {high_value_patients} / NULLIF({unique_patients}, 0)"
+        type: number
+        format: percent
+        description: "Percentage of patients who are high-value"
+      
+      # Campaign Metrics
+      - name: campaign_spend
+        sql: |
+          (SELECT COALESCE(SUM(DISTINCT c.budget), 0)
+           FROM medspa.appointments a
+           JOIN medspa.campaigns c ON a.campaign_id = c.campaign_id
+           WHERE a.service_id = {CUBE}.service_id
+           AND a.status = 'Completed')
+        type: number
+        description: "Total marketing spend attributed to this service"
+      
+      - name: customer_acquisition_cost
+        sql: "{campaign_spend} / NULLIF({new_patient_appointments}, 0)"
+        type: number
+        description: "CAC: Marketing spend per new patient"
+      
+      - name: roi_multiple
+        sql: "{total_revenue} / NULLIF({campaign_spend}, 0)"
+        type: number
+        description: "Return on marketing investment (revenue / spend)"
+      
+      # Efficiency Metrics
+      - name: repeat_visit_rate
+        sql: "100.0 * ({total_appointments} - {new_patient_appointments}) / NULLIF({total_appointments}, 0)"
+        type: number
+        format: percent
+        description: "Percentage of appointments that are repeat visits"
+      
+      - name: avg_visits_per_patient
+        sql: "{total_appointments} / NULLIF({unique_patients}, 0)"
+        type: number
+        description: "Average number of visits per patient"

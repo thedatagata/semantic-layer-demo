@@ -1,0 +1,1222 @@
+2025/10/27-15:16:57.598462 27 RocksDB version: 7.10.2
+2025/10/27-15:16:57.598709 27 Compile date 2022-12-22 09:30:39
+2025/10/27-15:16:57.598711 27 DB SUMMARY
+2025/10/27-15:16:57.598711 27 DB Session ID:  E0FY28IP49WQSFAFFA64
+2025/10/27-15:16:57.600627 27 CURRENT file:  CURRENT
+2025/10/27-15:16:57.600632 27 IDENTITY file:  IDENTITY
+2025/10/27-15:16:57.601240 27 MANIFEST file:  MANIFEST-000012 size: 187 Bytes
+2025/10/27-15:16:57.601243 27 SST files in /cube/conf/.cubestore/data/cachestore dir, Total Num: 1, files: 000010.sst 
+2025/10/27-15:16:57.601244 27 Write Ahead Log file in /cube/conf/.cubestore/data/cachestore: 000011.log size: 33466 ; 
+2025/10/27-15:16:57.601245 27                         Options.error_if_exists: 0
+2025/10/27-15:16:57.601246 27                       Options.create_if_missing: 1
+2025/10/27-15:16:57.601247 27                         Options.paranoid_checks: 1
+2025/10/27-15:16:57.601247 27             Options.flush_verify_memtable_count: 1
+2025/10/27-15:16:57.601248 27                               Options.track_and_verify_wals_in_manifest: 0
+2025/10/27-15:16:57.601248 27        Options.verify_sst_unique_id_in_manifest: 1
+2025/10/27-15:16:57.601249 27                                     Options.env: 0x64670fe4d758
+2025/10/27-15:16:57.601250 27                                      Options.fs: PosixFileSystem
+2025/10/27-15:16:57.601250 27                                Options.info_log: 0x7f9e01e10490
+2025/10/27-15:16:57.601251 27                Options.max_file_opening_threads: 16
+2025/10/27-15:16:57.601252 27                              Options.statistics: (nil)
+2025/10/27-15:16:57.601253 27                               Options.use_fsync: 0
+2025/10/27-15:16:57.601253 27                       Options.max_log_file_size: 0
+2025/10/27-15:16:57.601254 27                  Options.max_manifest_file_size: 1073741824
+2025/10/27-15:16:57.601254 27                   Options.log_file_time_to_roll: 0
+2025/10/27-15:16:57.601255 27                       Options.keep_log_file_num: 1000
+2025/10/27-15:16:57.601255 27                    Options.recycle_log_file_num: 0
+2025/10/27-15:16:57.601256 27                         Options.allow_fallocate: 1
+2025/10/27-15:16:57.601256 27                        Options.allow_mmap_reads: 0
+2025/10/27-15:16:57.601257 27                       Options.allow_mmap_writes: 0
+2025/10/27-15:16:57.601257 27                        Options.use_direct_reads: 0
+2025/10/27-15:16:57.601258 27                        Options.use_direct_io_for_flush_and_compaction: 0
+2025/10/27-15:16:57.601258 27          Options.create_missing_column_families: 0
+2025/10/27-15:16:57.601259 27                              Options.db_log_dir: 
+2025/10/27-15:16:57.601259 27                                 Options.wal_dir: 
+2025/10/27-15:16:57.601259 27                Options.table_cache_numshardbits: 6
+2025/10/27-15:16:57.601260 27                         Options.WAL_ttl_seconds: 330
+2025/10/27-15:16:57.601260 27                       Options.WAL_size_limit_MB: 0
+2025/10/27-15:16:57.601261 27                        Options.max_write_batch_group_size_bytes: 1048576
+2025/10/27-15:16:57.601261 27             Options.manifest_preallocation_size: 4194304
+2025/10/27-15:16:57.601262 27                     Options.is_fd_close_on_exec: 1
+2025/10/27-15:16:57.601262 27                   Options.advise_random_on_open: 1
+2025/10/27-15:16:57.601262 27                    Options.db_write_buffer_size: 0
+2025/10/27-15:16:57.601263 27                    Options.write_buffer_manager: 0x7f9e01e01000
+2025/10/27-15:16:57.601263 27         Options.access_hint_on_compaction_start: 1
+2025/10/27-15:16:57.601263 27           Options.random_access_max_buffer_size: 1048576
+2025/10/27-15:16:57.601264 27                      Options.use_adaptive_mutex: 0
+2025/10/27-15:16:57.601264 27                            Options.rate_limiter: (nil)
+2025/10/27-15:16:57.601265 27     Options.sst_file_manager.rate_bytes_per_sec: 0
+2025/10/27-15:16:57.601266 27                       Options.wal_recovery_mode: 2
+2025/10/27-15:16:57.601266 27                  Options.enable_thread_tracking: 0
+2025/10/27-15:16:57.601267 27                  Options.enable_pipelined_write: 0
+2025/10/27-15:16:57.601269 27                  Options.unordered_write: 0
+2025/10/27-15:16:57.601270 27         Options.allow_concurrent_memtable_write: 1
+2025/10/27-15:16:57.601270 27      Options.enable_write_thread_adaptive_yield: 1
+2025/10/27-15:16:57.601270 27             Options.write_thread_max_yield_usec: 100
+2025/10/27-15:16:57.601271 27            Options.write_thread_slow_yield_usec: 3
+2025/10/27-15:16:57.601271 27                               Options.row_cache: None
+2025/10/27-15:16:57.601272 27                              Options.wal_filter: None
+2025/10/27-15:16:57.601272 27             Options.avoid_flush_during_recovery: 0
+2025/10/27-15:16:57.601273 27             Options.allow_ingest_behind: 0
+2025/10/27-15:16:57.601273 27             Options.two_write_queues: 0
+2025/10/27-15:16:57.601273 27             Options.manual_wal_flush: 0
+2025/10/27-15:16:57.601274 27             Options.wal_compression: 0
+2025/10/27-15:16:57.601274 27             Options.atomic_flush: 0
+2025/10/27-15:16:57.601275 27             Options.avoid_unnecessary_blocking_io: 0
+2025/10/27-15:16:57.601275 27                 Options.persist_stats_to_disk: 0
+2025/10/27-15:16:57.601276 27                 Options.write_dbid_to_manifest: 0
+2025/10/27-15:16:57.601276 27                 Options.log_readahead_size: 0
+2025/10/27-15:16:57.601276 27                 Options.file_checksum_gen_factory: Unknown
+2025/10/27-15:16:57.601277 27                 Options.best_efforts_recovery: 0
+2025/10/27-15:16:57.601277 27                Options.max_bgerror_resume_count: 2147483647
+2025/10/27-15:16:57.601278 27            Options.bgerror_resume_retry_interval: 1000000
+2025/10/27-15:16:57.601278 27             Options.allow_data_in_errors: 0
+2025/10/27-15:16:57.601278 27             Options.db_host_id: __hostname__
+2025/10/27-15:16:57.601279 27             Options.enforce_single_del_contracts: true
+2025/10/27-15:16:57.601279 27             Options.max_background_jobs: 2
+2025/10/27-15:16:57.601280 27             Options.max_background_compactions: -1
+2025/10/27-15:16:57.601280 27             Options.max_subcompactions: 1
+2025/10/27-15:16:57.601281 27             Options.avoid_flush_during_shutdown: 0
+2025/10/27-15:16:57.601281 27           Options.writable_file_max_buffer_size: 1048576
+2025/10/27-15:16:57.601281 27             Options.delayed_write_rate : 16777216
+2025/10/27-15:16:57.601282 27             Options.max_total_wal_size: 0
+2025/10/27-15:16:57.601282 27             Options.delete_obsolete_files_period_micros: 21600000000
+2025/10/27-15:16:57.601283 27                   Options.stats_dump_period_sec: 600
+2025/10/27-15:16:57.601283 27                 Options.stats_persist_period_sec: 600
+2025/10/27-15:16:57.601283 27                 Options.stats_history_buffer_size: 1048576
+2025/10/27-15:16:57.601284 27                          Options.max_open_files: -1
+2025/10/27-15:16:57.601284 27                          Options.bytes_per_sync: 0
+2025/10/27-15:16:57.601284 27                      Options.wal_bytes_per_sync: 0
+2025/10/27-15:16:57.601285 27                   Options.strict_bytes_per_sync: 0
+2025/10/27-15:16:57.601285 27       Options.compaction_readahead_size: 0
+2025/10/27-15:16:57.601285 27                  Options.max_background_flushes: -1
+2025/10/27-15:16:57.601286 27 Compression algorithms supported:
+2025/10/27-15:16:57.601287 27 	kZSTDNotFinalCompression supported: 1
+2025/10/27-15:16:57.601288 27 	kZSTD supported: 1
+2025/10/27-15:16:57.601289 27 	kXpressCompression supported: 0
+2025/10/27-15:16:57.601289 27 	kLZ4HCCompression supported: 0
+2025/10/27-15:16:57.601290 27 	kLZ4Compression supported: 0
+2025/10/27-15:16:57.601290 27 	kBZip2Compression supported: 0
+2025/10/27-15:16:57.601290 27 	kZlibCompression supported: 0
+2025/10/27-15:16:57.601291 27 	kSnappyCompression supported: 1
+2025/10/27-15:16:57.601292 27 Fast CRC32 supported: Not supported on x86
+2025/10/27-15:16:57.601293 27 DMutex implementation: pthread_mutex_t
+2025/10/27-15:16:57.601294 27 Allocator: Jemalloc
+2025/10/27-15:16:57.607513 27 [db/version_set.cc:5617] Recovering from manifest file: /cube/conf/.cubestore/data/cachestore/MANIFEST-000012
+2025/10/27-15:16:57.609715 27 [db/column_family.cc:632] --------------- Options for column family [default]:
+2025/10/27-15:16:57.609721 27               Options.comparator: leveldb.BytewiseComparator
+2025/10/27-15:16:57.609722 27           Options.merge_operator: None
+2025/10/27-15:16:57.609723 27        Options.compaction_filter: None
+2025/10/27-15:16:57.609779 27        Options.compaction_filter_factory: cache-expire-check
+2025/10/27-15:16:57.609780 27  Options.sst_partitioner_factory: None
+2025/10/27-15:16:57.609781 27         Options.memtable_factory: SkipListFactory
+2025/10/27-15:16:57.609782 27            Options.table_factory: BlockBasedTable
+2025/10/27-15:16:57.609803 27            table_factory options:   flush_block_policy_factory: FlushBlockBySizePolicyFactory (0x7f9e01e002a0)
+  cache_index_and_filter_blocks: 0
+  cache_index_and_filter_blocks_with_high_priority: 1
+  pin_l0_filter_and_index_blocks_in_cache: 0
+  pin_top_level_index_and_filter: 1
+  index_type: 0
+  data_block_index_type: 0
+  index_shortening: 1
+  data_block_hash_table_util_ratio: 0.750000
+  checksum: 4
+  no_block_cache: 0
+  block_cache: 0x7f9e01e01150
+  block_cache_name: LRUCache
+  block_cache_options:
+    capacity : 8388608
+    num_shard_bits : 4
+    strict_capacity_limit : 0
+    memory_allocator : None
+    high_pri_pool_ratio: 0.500
+    low_pri_pool_ratio: 0.000
+  block_cache_compressed: (nil)
+  persistent_cache: (nil)
+  block_size: 4096
+  block_size_deviation: 10
+  block_restart_interval: 16
+  index_block_restart_interval: 1
+  metadata_block_size: 4096
+  partition_filters: 0
+  use_delta_encoding: 1
+  filter_policy: nullptr
+  whole_key_filtering: 1
+  verify_compression: 0
+  read_amp_bytes_per_bit: 0
+  format_version: 5
+  enable_index_compression: 1
+  block_align: 0
+  max_auto_readahead_size: 262144
+  prepopulate_block_cache: 0
+  initial_auto_readahead_size: 8192
+  num_file_reads_for_auto_readahead: 2
+2025/10/27-15:16:57.609807 27        Options.write_buffer_size: 67108864
+2025/10/27-15:16:57.609807 27  Options.max_write_buffer_number: 2
+2025/10/27-15:16:57.609808 27          Options.compression: NoCompression
+2025/10/27-15:16:57.609809 27                  Options.bottommost_compression: NoCompression
+2025/10/27-15:16:57.609810 27       Options.prefix_extractor: rocksdb.FixedPrefix
+2025/10/27-15:16:57.609810 27   Options.memtable_insert_with_hint_prefix_extractor: nullptr
+2025/10/27-15:16:57.609811 27             Options.num_levels: 7
+2025/10/27-15:16:57.609811 27        Options.min_write_buffer_number_to_merge: 1
+2025/10/27-15:16:57.609812 27     Options.max_write_buffer_number_to_maintain: 0
+2025/10/27-15:16:57.609812 27     Options.max_write_buffer_size_to_maintain: 0
+2025/10/27-15:16:57.609813 27            Options.bottommost_compression_opts.window_bits: -14
+2025/10/27-15:16:57.609813 27                  Options.bottommost_compression_opts.level: 32767
+2025/10/27-15:16:57.609814 27               Options.bottommost_compression_opts.strategy: 0
+2025/10/27-15:16:57.609814 27         Options.bottommost_compression_opts.max_dict_bytes: 0
+2025/10/27-15:16:57.609814 27         Options.bottommost_compression_opts.zstd_max_train_bytes: 0
+2025/10/27-15:16:57.609815 27         Options.bottommost_compression_opts.parallel_threads: 1
+2025/10/27-15:16:57.609815 27                  Options.bottommost_compression_opts.enabled: false
+2025/10/27-15:16:57.609816 27         Options.bottommost_compression_opts.max_dict_buffer_bytes: 0
+2025/10/27-15:16:57.609816 27         Options.bottommost_compression_opts.use_zstd_dict_trainer: true
+2025/10/27-15:16:57.609817 27            Options.compression_opts.window_bits: -14
+2025/10/27-15:16:57.609817 27                  Options.compression_opts.level: 32767
+2025/10/27-15:16:57.609817 27               Options.compression_opts.strategy: 0
+2025/10/27-15:16:57.609818 27         Options.compression_opts.max_dict_bytes: 0
+2025/10/27-15:16:57.609818 27         Options.compression_opts.zstd_max_train_bytes: 0
+2025/10/27-15:16:57.609820 27         Options.compression_opts.use_zstd_dict_trainer: true
+2025/10/27-15:16:57.609820 27         Options.compression_opts.parallel_threads: 1
+2025/10/27-15:16:57.609821 27                  Options.compression_opts.enabled: false
+2025/10/27-15:16:57.609821 27         Options.compression_opts.max_dict_buffer_bytes: 0
+2025/10/27-15:16:57.609821 27      Options.level0_file_num_compaction_trigger: 4
+2025/10/27-15:16:57.609822 27          Options.level0_slowdown_writes_trigger: 20
+2025/10/27-15:16:57.609822 27              Options.level0_stop_writes_trigger: 36
+2025/10/27-15:16:57.609823 27                   Options.target_file_size_base: 67108864
+2025/10/27-15:16:57.609823 27             Options.target_file_size_multiplier: 1
+2025/10/27-15:16:57.609824 27                Options.max_bytes_for_level_base: 268435456
+2025/10/27-15:16:57.609824 27 Options.level_compaction_dynamic_level_bytes: 0
+2025/10/27-15:16:57.609824 27          Options.max_bytes_for_level_multiplier: 10.000000
+2025/10/27-15:16:57.609825 27 Options.max_bytes_for_level_multiplier_addtl[0]: 1
+2025/10/27-15:16:57.609826 27 Options.max_bytes_for_level_multiplier_addtl[1]: 1
+2025/10/27-15:16:57.609826 27 Options.max_bytes_for_level_multiplier_addtl[2]: 1
+2025/10/27-15:16:57.609827 27 Options.max_bytes_for_level_multiplier_addtl[3]: 1
+2025/10/27-15:16:57.609827 27 Options.max_bytes_for_level_multiplier_addtl[4]: 1
+2025/10/27-15:16:57.609828 27 Options.max_bytes_for_level_multiplier_addtl[5]: 1
+2025/10/27-15:16:57.609828 27 Options.max_bytes_for_level_multiplier_addtl[6]: 1
+2025/10/27-15:16:57.609828 27       Options.max_sequential_skip_in_iterations: 8
+2025/10/27-15:16:57.609829 27                    Options.max_compaction_bytes: 1677721600
+2025/10/27-15:16:57.609829 27   Options.ignore_max_compaction_bytes_for_input: true
+2025/10/27-15:16:57.609829 27                        Options.arena_block_size: 1048576
+2025/10/27-15:16:57.609830 27   Options.soft_pending_compaction_bytes_limit: 68719476736
+2025/10/27-15:16:57.609830 27   Options.hard_pending_compaction_bytes_limit: 274877906944
+2025/10/27-15:16:57.609831 27                Options.disable_auto_compactions: 1
+2025/10/27-15:16:57.609832 27                        Options.compaction_style: kCompactionStyleLevel
+2025/10/27-15:16:57.609833 27                          Options.compaction_pri: kMinOverlappingRatio
+2025/10/27-15:16:57.609833 27 Options.compaction_options_universal.size_ratio: 1
+2025/10/27-15:16:57.609833 27 Options.compaction_options_universal.min_merge_width: 2
+2025/10/27-15:16:57.609834 27 Options.compaction_options_universal.max_merge_width: 4294967295
+2025/10/27-15:16:57.609834 27 Options.compaction_options_universal.max_size_amplification_percent: 200
+2025/10/27-15:16:57.609834 27 Options.compaction_options_universal.compression_size_percent: -1
+2025/10/27-15:16:57.609835 27 Options.compaction_options_universal.stop_style: kCompactionStopStyleTotalSize
+2025/10/27-15:16:57.609835 27 Options.compaction_options_fifo.max_table_files_size: 1073741824
+2025/10/27-15:16:57.609836 27 Options.compaction_options_fifo.allow_compaction: 0
+2025/10/27-15:16:57.609842 27                   Options.table_properties_collectors: 
+2025/10/27-15:16:57.609842 27                   Options.inplace_update_support: 0
+2025/10/27-15:16:57.609842 27                 Options.inplace_update_num_locks: 10000
+2025/10/27-15:16:57.609843 27               Options.memtable_prefix_bloom_size_ratio: 0.000000
+2025/10/27-15:16:57.609843 27               Options.memtable_whole_key_filtering: 0
+2025/10/27-15:16:57.609844 27   Options.memtable_huge_page_size: 0
+2025/10/27-15:16:57.609844 27                           Options.bloom_locality: 0
+2025/10/27-15:16:57.609844 27                    Options.max_successive_merges: 0
+2025/10/27-15:16:57.609845 27                Options.optimize_filters_for_hits: 0
+2025/10/27-15:16:57.609845 27                Options.paranoid_file_checks: 0
+2025/10/27-15:16:57.609846 27                Options.force_consistency_checks: 1
+2025/10/27-15:16:57.609846 27                Options.report_bg_io_stats: 0
+2025/10/27-15:16:57.609847 27                               Options.ttl: 2592000
+2025/10/27-15:16:57.609848 27          Options.periodic_compaction_seconds: 2592000
+2025/10/27-15:16:57.609848 27  Options.preclude_last_level_data_seconds: 0
+2025/10/27-15:16:57.609849 27    Options.preserve_internal_time_seconds: 0
+2025/10/27-15:16:57.609849 27                       Options.enable_blob_files: false
+2025/10/27-15:16:57.609849 27                           Options.min_blob_size: 0
+2025/10/27-15:16:57.609850 27                          Options.blob_file_size: 268435456
+2025/10/27-15:16:57.609850 27                   Options.blob_compression_type: NoCompression
+2025/10/27-15:16:57.609851 27          Options.enable_blob_garbage_collection: false
+2025/10/27-15:16:57.609851 27      Options.blob_garbage_collection_age_cutoff: 0.250000
+2025/10/27-15:16:57.609851 27 Options.blob_garbage_collection_force_threshold: 1.000000
+2025/10/27-15:16:57.609852 27          Options.blob_compaction_readahead_size: 0
+2025/10/27-15:16:57.609852 27                Options.blob_file_starting_level: 0
+2025/10/27-15:16:57.609853 27 Options.experimental_mempurge_threshold: 0.000000
+2025/10/27-15:16:57.612768 27 [db/version_set.cc:5668] Recovered from manifest file:/cube/conf/.cubestore/data/cachestore/MANIFEST-000012 succeeded,manifest_file_number is 12, next_file_number is 16, last_sequence is 10, log_number is 5,prev_log_number is 0,max_column_family is 0,min_log_number_to_keep is 5
+2025/10/27-15:16:57.612774 27 [db/version_set.cc:5677] Column family [default] (ID 0), log number is 5
+2025/10/27-15:16:57.615246 27 [db/db_impl/db_impl_open.cc:539] DB ID: 28103dd6-4e44-492c-9f9e-f3903834c7b8
+2025/10/27-15:16:57.618296 27 EVENT_LOG_v1 {"time_micros": 1761578217618292, "job": 1, "event": "recovery_started", "wal_files": [11]}
+2025/10/27-15:16:57.618300 27 [db/db_impl/db_impl_open.cc:1045] Recovering log #11 mode 2
+2025/10/27-15:16:57.622668 27 EVENT_LOG_v1 {"time_micros": 1761578217622664, "job": 1, "event": "recovery_finished"}
+2025/10/27-15:16:57.623696 27 [db/version_set.cc:5135] Creating manifest 18
+2025/10/27-15:16:57.652664 27 [db/db_impl/db_impl_open.cc:1992] SstFileManager instance 0x7f9e01e09a00
+2025/10/27-15:16:57.653835 27 DB pointer 0x7f9e01e70000
+2025/10/27-15:16:57.668092 38 [db/db_impl/db_impl.cc:1225] SetOptions() on column family [default], inputs:
+2025/10/27-15:16:57.668102 38 [db/db_impl/db_impl.cc:1228] disable_auto_compactions: false
+2025/10/27-15:16:57.668103 38 [db/db_impl/db_impl.cc:1232] [default] SetOptions() succeeded
+2025/10/27-15:16:57.668104 38 [options/cf_options.cc:1005]                         write_buffer_size: 67108864
+2025/10/27-15:16:57.668104 38 [options/cf_options.cc:1007]                   max_write_buffer_number: 2
+2025/10/27-15:16:57.668105 38 [options/cf_options.cc:1010]                          arena_block_size: 1048576
+2025/10/27-15:16:57.668106 38 [options/cf_options.cc:1012]               memtable_prefix_bloom_ratio: 0.000000
+2025/10/27-15:16:57.668109 38 [options/cf_options.cc:1014]               memtable_whole_key_filtering: 0
+2025/10/27-15:16:57.668110 38 [options/cf_options.cc:1017]                   memtable_huge_page_size: 0
+2025/10/27-15:16:57.668110 38 [options/cf_options.cc:1020]                     max_successive_merges: 0
+2025/10/27-15:16:57.668111 38 [options/cf_options.cc:1023]                  inplace_update_num_locks: 10000
+2025/10/27-15:16:57.668113 38 [options/cf_options.cc:1027]                          prefix_extractor: rocksdb.FixedPrefix.13
+2025/10/27-15:16:57.668114 38 [options/cf_options.cc:1029]                  disable_auto_compactions: 0
+2025/10/27-15:16:57.668114 38 [options/cf_options.cc:1031]       soft_pending_compaction_bytes_limit: 68719476736
+2025/10/27-15:16:57.668115 38 [options/cf_options.cc:1033]       hard_pending_compaction_bytes_limit: 274877906944
+2025/10/27-15:16:57.668115 38 [options/cf_options.cc:1035]        level0_file_num_compaction_trigger: 4
+2025/10/27-15:16:57.668116 38 [options/cf_options.cc:1037]            level0_slowdown_writes_trigger: 20
+2025/10/27-15:16:57.668116 38 [options/cf_options.cc:1039]                level0_stop_writes_trigger: 36
+2025/10/27-15:16:57.668117 38 [options/cf_options.cc:1041]                      max_compaction_bytes: 1677721600
+2025/10/27-15:16:57.668117 38 [options/cf_options.cc:1043]     ignore_max_compaction_bytes_for_input: true
+2025/10/27-15:16:57.668118 38 [options/cf_options.cc:1045]                     target_file_size_base: 67108864
+2025/10/27-15:16:57.668118 38 [options/cf_options.cc:1047]               target_file_size_multiplier: 1
+2025/10/27-15:16:57.668119 38 [options/cf_options.cc:1049]                  max_bytes_for_level_base: 268435456
+2025/10/27-15:16:57.668120 38 [options/cf_options.cc:1051]            max_bytes_for_level_multiplier: 10.000000
+2025/10/27-15:16:57.668121 38 [options/cf_options.cc:1053]                                       ttl: 2592000
+2025/10/27-15:16:57.668121 38 [options/cf_options.cc:1055]               periodic_compaction_seconds: 2592000
+2025/10/27-15:16:57.668123 38 [options/cf_options.cc:1069] max_bytes_for_level_multiplier_additional: 1, 1, 1, 1, 1, 1, 1
+2025/10/27-15:16:57.668124 38 [options/cf_options.cc:1071]         max_sequential_skip_in_iterations: 8
+2025/10/27-15:16:57.668124 38 [options/cf_options.cc:1073]          check_flush_compaction_key_order: 1
+2025/10/27-15:16:57.668125 38 [options/cf_options.cc:1075]                      paranoid_file_checks: 0
+2025/10/27-15:16:57.668125 38 [options/cf_options.cc:1077]                        report_bg_io_stats: 0
+2025/10/27-15:16:57.668126 38 [options/cf_options.cc:1079]                               compression: 0
+2025/10/27-15:16:57.668126 38 [options/cf_options.cc:1082]                        experimental_mempurge_threshold: 0.000000
+2025/10/27-15:16:57.668127 38 [options/cf_options.cc:1086] compaction_options_universal.size_ratio : 1
+2025/10/27-15:16:57.668127 38 [options/cf_options.cc:1088] compaction_options_universal.min_merge_width : 2
+2025/10/27-15:16:57.668128 38 [options/cf_options.cc:1090] compaction_options_universal.max_merge_width : -1
+2025/10/27-15:16:57.668128 38 [options/cf_options.cc:1093] compaction_options_universal.max_size_amplification_percent : 200
+2025/10/27-15:16:57.668129 38 [options/cf_options.cc:1096] compaction_options_universal.compression_size_percent : -1
+2025/10/27-15:16:57.668130 38 [options/cf_options.cc:1098] compaction_options_universal.stop_style : 1
+2025/10/27-15:16:57.668130 38 [options/cf_options.cc:1101] compaction_options_universal.allow_trivial_move : 0
+2025/10/27-15:16:57.668131 38 [options/cf_options.cc:1103] compaction_options_universal.incremental        : 0
+2025/10/27-15:16:57.668131 38 [options/cf_options.cc:1107] compaction_options_fifo.max_table_files_size : 1073741824
+2025/10/27-15:16:57.668139 38 [options/cf_options.cc:1109] compaction_options_fifo.allow_compaction : 0
+2025/10/27-15:16:57.668140 38 [options/cf_options.cc:1113]                         enable_blob_files: false
+2025/10/27-15:16:57.668141 38 [options/cf_options.cc:1115]                             min_blob_size: 0
+2025/10/27-15:16:57.668141 38 [options/cf_options.cc:1117]                            blob_file_size: 268435456
+2025/10/27-15:16:57.668142 38 [options/cf_options.cc:1119]                     blob_compression_type: NoCompression
+2025/10/27-15:16:57.668142 38 [options/cf_options.cc:1121]            enable_blob_garbage_collection: false
+2025/10/27-15:16:57.668143 38 [options/cf_options.cc:1123]        blob_garbage_collection_age_cutoff: 0.250000
+2025/10/27-15:16:57.668144 38 [options/cf_options.cc:1125]   blob_garbage_collection_force_threshold: 1.000000
+2025/10/27-15:16:57.668144 38 [options/cf_options.cc:1127]            blob_compaction_readahead_size: 0
+2025/10/27-15:16:57.668145 38 [options/cf_options.cc:1129]                  blob_file_starting_level: 0
+2025/10/27-15:16:57.668145 38 [options/cf_options.cc:1133]                    prepopulate_blob_cache: disable
+2025/10/27-15:16:57.668145 38 [options/cf_options.cc:1135]                    last_level_temperature: 0
+2025/10/27-15:17:05.252344 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-15:17:05.252861 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 7.6 total, 7.6 interval
+Cumulative writes: 1 writes, 0 keys, 1 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 1 writes, 0 syncs, 1.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 1 writes, 0 keys, 1 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 1 writes, 0 syncs, 1.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+
+** Compaction Stats [default] **
+Level    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  L0      1/0    1.44 KB   0.2      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Sum      1/0    1.44 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Int      0/0    0.00 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+
+** Compaction Stats [default] **
+Priority    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Blob file count: 0, total size: 0.0 GB, garbage size: 0.0 GB, space amp: 0.0
+
+Uptime(secs): 7.6 total, 7.6 interval
+Flush(GB): cumulative 0.000, interval 0.000
+AddFile(GB): cumulative 0.000, interval 0.000
+AddFile(Total Files): cumulative 0, interval 0
+AddFile(L0 Files): cumulative 0, interval 0
+AddFile(Keys): cumulative 0, interval 0
+Cumulative compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Interval compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Stalls(count): 0 level0_slowdown, 0 level0_slowdown_with_compaction, 0 level0_numfiles, 0 level0_numfiles_with_compaction, 0 stop for pending_compaction_bytes, 0 slowdown for pending_compaction_bytes, 0 memtable_compaction, 0 memtable_slowdown, interval 0 total count
+Block cache LRUCache@0x7f9e01e01150#19 capacity: 8.00 MB usage: 0.72 KB table_size: 256 occupancy: 87 collections: 1 last_copies: 0 last_secs: 2.7e-05 secs_since: 0
+Block cache entry stats(count,size,portion): DataBlock(1,0.55 KB,0.00671148%) Misc(1,0.00 KB,0%)
+
+** File Read Latency Histogram By Level [default] **
+2025/10/27-15:27:06.267545 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-15:27:06.268307 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 608.7 total, 601.0 interval
+Cumulative writes: 89 writes, 0 keys, 89 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 89 writes, 0 syncs, 89.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 88 writes, 0 keys, 88 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 88 writes, 0 syncs, 88.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+
+** Compaction Stats [default] **
+Level    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  L0      1/0    1.44 KB   0.2      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Sum      1/0    1.44 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Int      0/0    0.00 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+
+** Compaction Stats [default] **
+Priority    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Blob file count: 0, total size: 0.0 GB, garbage size: 0.0 GB, space amp: 0.0
+
+Uptime(secs): 608.7 total, 601.0 interval
+Flush(GB): cumulative 0.000, interval 0.000
+AddFile(GB): cumulative 0.000, interval 0.000
+AddFile(Total Files): cumulative 0, interval 0
+AddFile(L0 Files): cumulative 0, interval 0
+AddFile(Keys): cumulative 0, interval 0
+Cumulative compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Interval compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Stalls(count): 0 level0_slowdown, 0 level0_slowdown_with_compaction, 0 level0_numfiles, 0 level0_numfiles_with_compaction, 0 stop for pending_compaction_bytes, 0 slowdown for pending_compaction_bytes, 0 memtable_compaction, 0 memtable_slowdown, interval 0 total count
+Block cache LRUCache@0x7f9e01e01150#19 capacity: 8.00 MB usage: 0.72 KB table_size: 256 occupancy: 87 collections: 2 last_copies: 0 last_secs: 7.4e-05 secs_since: 0
+Block cache entry stats(count,size,portion): DataBlock(1,0.55 KB,0.00671148%) Misc(1,0.00 KB,0%)
+
+** File Read Latency Histogram By Level [default] **
+2025/10/27-15:37:07.138130 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-15:37:07.138653 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 1209.5 total, 600.9 interval
+Cumulative writes: 177 writes, 0 keys, 177 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 177 writes, 0 syncs, 177.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 88 writes, 0 keys, 88 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 88 writes, 0 syncs, 88.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+
+** Compaction Stats [default] **
+Level    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  L0      1/0    1.44 KB   0.2      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Sum      1/0    1.44 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Int      0/0    0.00 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+
+** Compaction Stats [default] **
+Priority    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Blob file count: 0, total size: 0.0 GB, garbage size: 0.0 GB, space amp: 0.0
+
+Uptime(secs): 1209.5 total, 600.9 interval
+Flush(GB): cumulative 0.000, interval 0.000
+AddFile(GB): cumulative 0.000, interval 0.000
+AddFile(Total Files): cumulative 0, interval 0
+AddFile(L0 Files): cumulative 0, interval 0
+AddFile(Keys): cumulative 0, interval 0
+Cumulative compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Interval compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Stalls(count): 0 level0_slowdown, 0 level0_slowdown_with_compaction, 0 level0_numfiles, 0 level0_numfiles_with_compaction, 0 stop for pending_compaction_bytes, 0 slowdown for pending_compaction_bytes, 0 memtable_compaction, 0 memtable_slowdown, interval 0 total count
+Block cache LRUCache@0x7f9e01e01150#19 capacity: 8.00 MB usage: 0.72 KB table_size: 256 occupancy: 87 collections: 3 last_copies: 0 last_secs: 3.2e-05 secs_since: 0
+Block cache entry stats(count,size,portion): DataBlock(1,0.55 KB,0.00671148%) Misc(1,0.00 KB,0%)
+
+** File Read Latency Histogram By Level [default] **
+2025/10/27-15:47:08.200701 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-15:47:08.201096 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 1810.6 total, 601.1 interval
+Cumulative writes: 265 writes, 0 keys, 265 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 265 writes, 0 syncs, 265.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 88 writes, 0 keys, 88 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 88 writes, 0 syncs, 88.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-15:57:09.229975 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-15:57:09.231170 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 2411.6 total, 601.0 interval
+Cumulative writes: 353 writes, 0 keys, 353 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 353 writes, 0 syncs, 353.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 88 writes, 0 keys, 88 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 88 writes, 0 syncs, 88.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-16:07:10.199268 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-16:07:10.199815 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 3012.6 total, 601.0 interval
+Cumulative writes: 441 writes, 0 keys, 441 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 441 writes, 0 syncs, 441.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 88 writes, 0 keys, 88 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 88 writes, 0 syncs, 88.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-16:17:11.240933 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-16:17:11.241608 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 3613.6 total, 601.0 interval
+Cumulative writes: 529 writes, 0 keys, 529 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 529 writes, 0 syncs, 529.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 88 writes, 0 keys, 88 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 88 writes, 0 syncs, 88.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-16:27:12.701767 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-16:27:12.702414 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 4215.1 total, 601.5 interval
+Cumulative writes: 613 writes, 0 keys, 613 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 613 writes, 0 syncs, 613.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 84 writes, 0 keys, 84 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 84 writes, 0 syncs, 84.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-16:37:13.729660 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-16:37:13.730469 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 4816.1 total, 601.0 interval
+Cumulative writes: 701 writes, 0 keys, 701 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 701 writes, 0 syncs, 701.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 88 writes, 0 keys, 88 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 88 writes, 0 syncs, 88.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-16:47:14.741002 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-16:47:14.742124 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 5417.1 total, 601.0 interval
+Cumulative writes: 789 writes, 0 keys, 789 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 789 writes, 0 syncs, 789.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 88 writes, 0 keys, 88 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 88 writes, 0 syncs, 88.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-16:57:15.791639 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-16:57:15.792150 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 6018.2 total, 601.1 interval
+Cumulative writes: 877 writes, 0 keys, 877 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 877 writes, 0 syncs, 877.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 88 writes, 0 keys, 88 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 88 writes, 0 syncs, 88.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+
+** Compaction Stats [default] **
+Level    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  L0      1/0    1.44 KB   0.2      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Sum      1/0    1.44 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Int      0/0    0.00 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+
+** Compaction Stats [default] **
+Priority    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Blob file count: 0, total size: 0.0 GB, garbage size: 0.0 GB, space amp: 0.0
+
+Uptime(secs): 6018.2 total, 4808.7 interval
+Flush(GB): cumulative 0.000, interval 0.000
+AddFile(GB): cumulative 0.000, interval 0.000
+AddFile(Total Files): cumulative 0, interval 0
+AddFile(L0 Files): cumulative 0, interval 0
+AddFile(Keys): cumulative 0, interval 0
+Cumulative compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Interval compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Stalls(count): 0 level0_slowdown, 0 level0_slowdown_with_compaction, 0 level0_numfiles, 0 level0_numfiles_with_compaction, 0 stop for pending_compaction_bytes, 0 slowdown for pending_compaction_bytes, 0 memtable_compaction, 0 memtable_slowdown, interval 0 total count
+Block cache LRUCache@0x7f9e01e01150#19 capacity: 8.00 MB usage: 0.72 KB table_size: 256 occupancy: 87 collections: 11 last_copies: 0 last_secs: 5.5e-05 secs_since: 0
+Block cache entry stats(count,size,portion): DataBlock(1,0.55 KB,0.00671148%) Misc(1,0.00 KB,0%)
+
+** File Read Latency Histogram By Level [default] **
+2025/10/27-17:07:16.818846 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-17:07:16.819858 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 6619.2 total, 601.0 interval
+Cumulative writes: 965 writes, 0 keys, 965 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 965 writes, 0 syncs, 965.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 88 writes, 0 keys, 88 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 88 writes, 0 syncs, 88.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-17:19:15.046697 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-17:19:15.046702 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 7337.4 total, 718.2 interval
+Cumulative writes: 1019 writes, 0 keys, 1019 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 1019 writes, 0 syncs, 1019.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 54 writes, 0 keys, 54 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 54 writes, 0 syncs, 54.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-18:08:49.143968 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-18:08:49.143986 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 10311.5 total, 2974.1 interval
+Cumulative writes: 1089 writes, 0 keys, 1089 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 1089 writes, 0 syncs, 1089.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 70 writes, 0 keys, 70 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 70 writes, 0 syncs, 70.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-18:22:27.570491 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-18:22:27.570495 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 11130.0 total, 818.4 interval
+Cumulative writes: 1135 writes, 0 keys, 1135 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 1135 writes, 0 syncs, 1135.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 46 writes, 0 keys, 46 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 46 writes, 0 syncs, 46.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-18:33:47.566063 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-18:33:47.566069 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 11810.0 total, 680.0 interval
+Cumulative writes: 1179 writes, 0 keys, 1179 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 1179 writes, 0 syncs, 1179.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 44 writes, 0 keys, 44 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 44 writes, 0 syncs, 44.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-18:43:50.678297 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-18:43:50.679187 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 12413.1 total, 603.1 interval
+Cumulative writes: 1267 writes, 0 keys, 1267 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 1267 writes, 0 syncs, 1267.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 88 writes, 0 keys, 88 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 88 writes, 0 syncs, 88.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-18:53:50.685921 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-18:53:50.686097 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 13013.1 total, 600.0 interval
+Cumulative writes: 1355 writes, 0 keys, 1355 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 1355 writes, 0 syncs, 1355.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 88 writes, 0 keys, 88 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 88 writes, 0 syncs, 88.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-19:03:50.688381 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-19:03:50.688530 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 13613.1 total, 600.0 interval
+Cumulative writes: 1439 writes, 0 keys, 1439 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 1439 writes, 0 syncs, 1439.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 84 writes, 0 keys, 84 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 84 writes, 0 syncs, 84.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+
+** Compaction Stats [default] **
+Level    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  L0      1/0    1.44 KB   0.2      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Sum      1/0    1.44 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Int      0/0    0.00 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+
+** Compaction Stats [default] **
+Priority    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Blob file count: 0, total size: 0.0 GB, garbage size: 0.0 GB, space amp: 0.0
+
+Uptime(secs): 13613.1 total, 7594.9 interval
+Flush(GB): cumulative 0.000, interval 0.000
+AddFile(GB): cumulative 0.000, interval 0.000
+AddFile(Total Files): cumulative 0, interval 0
+AddFile(L0 Files): cumulative 0, interval 0
+AddFile(Keys): cumulative 0, interval 0
+Cumulative compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Interval compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Stalls(count): 0 level0_slowdown, 0 level0_slowdown_with_compaction, 0 level0_numfiles, 0 level0_numfiles_with_compaction, 0 stop for pending_compaction_bytes, 0 slowdown for pending_compaction_bytes, 0 memtable_compaction, 0 memtable_slowdown, interval 0 total count
+Block cache LRUCache@0x7f9e01e01150#19 capacity: 8.00 MB usage: 0.72 KB table_size: 256 occupancy: 87 collections: 19 last_copies: 0 last_secs: 1.3e-05 secs_since: 0
+Block cache entry stats(count,size,portion): DataBlock(1,0.55 KB,0.00671148%) Misc(1,0.00 KB,0%)
+
+** File Read Latency Histogram By Level [default] **
+2025/10/27-19:13:50.688951 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-19:13:50.689238 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 14213.1 total, 600.0 interval
+Cumulative writes: 1521 writes, 0 keys, 1521 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 1521 writes, 0 syncs, 1521.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 82 writes, 0 keys, 82 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 82 writes, 0 syncs, 82.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-19:23:50.689402 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-19:23:50.689552 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 14813.1 total, 600.0 interval
+Cumulative writes: 1601 writes, 0 keys, 1601 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 1601 writes, 0 syncs, 1601.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-19:33:50.690231 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-19:33:50.690415 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 15413.1 total, 600.0 interval
+Cumulative writes: 1681 writes, 0 keys, 1681 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 1681 writes, 0 syncs, 1681.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-19:43:50.690734 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-19:43:50.692171 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 16013.1 total, 600.0 interval
+Cumulative writes: 1761 writes, 0 keys, 1761 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 1761 writes, 0 syncs, 1761.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-19:53:50.692253 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-19:53:50.692424 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 16613.1 total, 600.0 interval
+Cumulative writes: 1841 writes, 0 keys, 1841 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 1841 writes, 0 syncs, 1841.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-20:03:50.692542 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-20:03:50.692730 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 17213.1 total, 600.0 interval
+Cumulative writes: 1921 writes, 0 keys, 1921 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 1921 writes, 0 syncs, 1921.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-20:13:50.692812 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-20:13:50.693003 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 17813.1 total, 600.0 interval
+Cumulative writes: 2001 writes, 0 keys, 2001 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 2001 writes, 0 syncs, 2001.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-20:23:50.693279 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-20:23:50.693448 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 18413.1 total, 600.0 interval
+Cumulative writes: 2081 writes, 0 keys, 2081 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 2081 writes, 0 syncs, 2081.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+
+** Compaction Stats [default] **
+Level    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  L0      1/0    1.44 KB   0.2      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Sum      1/0    1.44 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Int      0/0    0.00 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+
+** Compaction Stats [default] **
+Priority    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Blob file count: 0, total size: 0.0 GB, garbage size: 0.0 GB, space amp: 0.0
+
+Uptime(secs): 18413.1 total, 4800.0 interval
+Flush(GB): cumulative 0.000, interval 0.000
+AddFile(GB): cumulative 0.000, interval 0.000
+AddFile(Total Files): cumulative 0, interval 0
+AddFile(L0 Files): cumulative 0, interval 0
+AddFile(Keys): cumulative 0, interval 0
+Cumulative compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Interval compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Stalls(count): 0 level0_slowdown, 0 level0_slowdown_with_compaction, 0 level0_numfiles, 0 level0_numfiles_with_compaction, 0 stop for pending_compaction_bytes, 0 slowdown for pending_compaction_bytes, 0 memtable_compaction, 0 memtable_slowdown, interval 0 total count
+Block cache LRUCache@0x7f9e01e01150#19 capacity: 8.00 MB usage: 0.72 KB table_size: 256 occupancy: 87 collections: 27 last_copies: 0 last_secs: 1.2e-05 secs_since: 0
+Block cache entry stats(count,size,portion): DataBlock(1,0.55 KB,0.00671148%) Misc(1,0.00 KB,0%)
+
+** File Read Latency Histogram By Level [default] **
+2025/10/27-20:33:50.693788 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-20:33:50.694051 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 19013.1 total, 600.0 interval
+Cumulative writes: 2161 writes, 0 keys, 2161 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 2161 writes, 0 syncs, 2161.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-20:43:50.694246 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-20:43:50.694394 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 19613.1 total, 600.0 interval
+Cumulative writes: 2241 writes, 0 keys, 2241 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 2241 writes, 0 syncs, 2241.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-20:53:50.694744 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-20:53:50.694892 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 20213.1 total, 600.0 interval
+Cumulative writes: 2321 writes, 0 keys, 2321 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 2321 writes, 0 syncs, 2321.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-21:03:50.695296 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-21:03:50.695491 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 20813.1 total, 600.0 interval
+Cumulative writes: 2401 writes, 0 keys, 2401 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 2401 writes, 0 syncs, 2401.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-21:13:50.695750 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-21:13:50.695859 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 21413.1 total, 600.0 interval
+Cumulative writes: 2481 writes, 0 keys, 2481 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 2481 writes, 0 syncs, 2481.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-21:23:50.696326 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-21:23:50.696480 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 22013.1 total, 600.0 interval
+Cumulative writes: 2561 writes, 0 keys, 2561 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 2561 writes, 0 syncs, 2561.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-21:33:50.698419 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-21:33:50.698724 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 22613.1 total, 600.0 interval
+Cumulative writes: 2641 writes, 0 keys, 2641 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 2641 writes, 0 syncs, 2641.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-21:48:19.872807 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-21:48:19.872852 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 23482.3 total, 869.2 interval
+Cumulative writes: 2659 writes, 0 keys, 2659 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 2659 writes, 0 syncs, 2659.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 18 writes, 0 keys, 18 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 18 writes, 0 syncs, 18.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+
+** Compaction Stats [default] **
+Level    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  L0      1/0    1.44 KB   0.2      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Sum      1/0    1.44 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Int      0/0    0.00 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+
+** Compaction Stats [default] **
+Priority    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Blob file count: 0, total size: 0.0 GB, garbage size: 0.0 GB, space amp: 0.0
+
+Uptime(secs): 23482.3 total, 5069.2 interval
+Flush(GB): cumulative 0.000, interval 0.000
+AddFile(GB): cumulative 0.000, interval 0.000
+AddFile(Total Files): cumulative 0, interval 0
+AddFile(L0 Files): cumulative 0, interval 0
+AddFile(Keys): cumulative 0, interval 0
+Cumulative compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Interval compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Stalls(count): 0 level0_slowdown, 0 level0_slowdown_with_compaction, 0 level0_numfiles, 0 level0_numfiles_with_compaction, 0 stop for pending_compaction_bytes, 0 slowdown for pending_compaction_bytes, 0 memtable_compaction, 0 memtable_slowdown, interval 0 total count
+Block cache LRUCache@0x7f9e01e01150#19 capacity: 8.00 MB usage: 0.72 KB table_size: 256 occupancy: 87 collections: 35 last_copies: 0 last_secs: 1.7e-05 secs_since: 0
+Block cache entry stats(count,size,portion): DataBlock(1,0.55 KB,0.00671148%) Misc(1,0.00 KB,0%)
+
+** File Read Latency Histogram By Level [default] **
+2025/10/27-21:58:19.873104 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-21:58:19.873291 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 24082.3 total, 600.0 interval
+Cumulative writes: 2739 writes, 0 keys, 2739 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 2739 writes, 0 syncs, 2739.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-22:08:19.873582 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-22:08:19.873827 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 24682.3 total, 600.0 interval
+Cumulative writes: 2819 writes, 0 keys, 2819 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 2819 writes, 0 syncs, 2819.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-22:18:19.874913 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-22:18:19.875136 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 25282.3 total, 600.0 interval
+Cumulative writes: 2899 writes, 0 keys, 2899 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 2899 writes, 0 syncs, 2899.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-22:28:19.875333 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-22:28:19.875437 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 25882.3 total, 600.0 interval
+Cumulative writes: 2979 writes, 0 keys, 2979 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 2979 writes, 0 syncs, 2979.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-22:38:19.875954 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-22:38:19.876383 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 26482.3 total, 600.0 interval
+Cumulative writes: 3059 writes, 0 keys, 3059 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 3059 writes, 0 syncs, 3059.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-22:48:19.877847 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-22:48:19.878108 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 27082.3 total, 600.0 interval
+Cumulative writes: 3139 writes, 0 keys, 3139 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 3139 writes, 0 syncs, 3139.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-22:58:19.878304 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-22:58:19.878437 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 27682.3 total, 600.0 interval
+Cumulative writes: 3219 writes, 0 keys, 3219 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 3219 writes, 0 syncs, 3219.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-23:08:19.881719 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-23:08:19.881872 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 28282.3 total, 600.0 interval
+Cumulative writes: 3299 writes, 0 keys, 3299 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 3299 writes, 0 syncs, 3299.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+
+** Compaction Stats [default] **
+Level    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  L0      1/0    1.44 KB   0.2      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Sum      1/0    1.44 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Int      0/0    0.00 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+
+** Compaction Stats [default] **
+Priority    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Blob file count: 0, total size: 0.0 GB, garbage size: 0.0 GB, space amp: 0.0
+
+Uptime(secs): 28282.3 total, 4800.0 interval
+Flush(GB): cumulative 0.000, interval 0.000
+AddFile(GB): cumulative 0.000, interval 0.000
+AddFile(Total Files): cumulative 0, interval 0
+AddFile(L0 Files): cumulative 0, interval 0
+AddFile(Keys): cumulative 0, interval 0
+Cumulative compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Interval compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Stalls(count): 0 level0_slowdown, 0 level0_slowdown_with_compaction, 0 level0_numfiles, 0 level0_numfiles_with_compaction, 0 stop for pending_compaction_bytes, 0 slowdown for pending_compaction_bytes, 0 memtable_compaction, 0 memtable_slowdown, interval 0 total count
+Block cache LRUCache@0x7f9e01e01150#19 capacity: 8.00 MB usage: 0.72 KB table_size: 256 occupancy: 87 collections: 43 last_copies: 0 last_secs: 1.2e-05 secs_since: 0
+Block cache entry stats(count,size,portion): DataBlock(1,0.55 KB,0.00671148%) Misc(1,0.00 KB,0%)
+
+** File Read Latency Histogram By Level [default] **
+2025/10/27-23:18:19.882227 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-23:18:19.882396 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 28882.3 total, 600.0 interval
+Cumulative writes: 3379 writes, 0 keys, 3379 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 3379 writes, 0 syncs, 3379.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-23:28:19.882619 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-23:28:19.882775 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 29482.3 total, 600.0 interval
+Cumulative writes: 3459 writes, 0 keys, 3459 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 3459 writes, 0 syncs, 3459.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-23:38:19.883113 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-23:38:19.883246 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 30082.3 total, 600.0 interval
+Cumulative writes: 3539 writes, 0 keys, 3539 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 3539 writes, 0 syncs, 3539.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-23:48:19.883549 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-23:48:19.883678 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 30682.3 total, 600.0 interval
+Cumulative writes: 3619 writes, 0 keys, 3619 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 3619 writes, 0 syncs, 3619.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/27-23:58:19.884033 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/27-23:58:19.884154 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 31282.3 total, 600.0 interval
+Cumulative writes: 3699 writes, 0 keys, 3699 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 3699 writes, 0 syncs, 3699.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/28-00:08:19.884568 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/28-00:08:19.884751 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 31882.3 total, 600.0 interval
+Cumulative writes: 3779 writes, 0 keys, 3779 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 3779 writes, 0 syncs, 3779.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/28-00:18:19.885051 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/28-00:18:19.885196 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 32482.3 total, 600.0 interval
+Cumulative writes: 3859 writes, 0 keys, 3859 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 3859 writes, 0 syncs, 3859.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/28-00:28:19.886522 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/28-00:28:19.886661 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 33082.3 total, 600.0 interval
+Cumulative writes: 3939 writes, 0 keys, 3939 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 3939 writes, 0 syncs, 3939.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+
+** Compaction Stats [default] **
+Level    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  L0      1/0    1.44 KB   0.2      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Sum      1/0    1.44 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Int      0/0    0.00 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+
+** Compaction Stats [default] **
+Priority    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Blob file count: 0, total size: 0.0 GB, garbage size: 0.0 GB, space amp: 0.0
+
+Uptime(secs): 33082.3 total, 4800.0 interval
+Flush(GB): cumulative 0.000, interval 0.000
+AddFile(GB): cumulative 0.000, interval 0.000
+AddFile(Total Files): cumulative 0, interval 0
+AddFile(L0 Files): cumulative 0, interval 0
+AddFile(Keys): cumulative 0, interval 0
+Cumulative compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Interval compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Stalls(count): 0 level0_slowdown, 0 level0_slowdown_with_compaction, 0 level0_numfiles, 0 level0_numfiles_with_compaction, 0 stop for pending_compaction_bytes, 0 slowdown for pending_compaction_bytes, 0 memtable_compaction, 0 memtable_slowdown, interval 0 total count
+Block cache LRUCache@0x7f9e01e01150#19 capacity: 8.00 MB usage: 0.72 KB table_size: 256 occupancy: 87 collections: 51 last_copies: 0 last_secs: 1.4e-05 secs_since: 0
+Block cache entry stats(count,size,portion): DataBlock(1,0.55 KB,0.00671148%) Misc(1,0.00 KB,0%)
+
+** File Read Latency Histogram By Level [default] **
+2025/10/28-00:38:19.886884 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/28-00:38:19.887012 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 33682.3 total, 600.0 interval
+Cumulative writes: 4019 writes, 0 keys, 4019 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 4019 writes, 0 syncs, 4019.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/28-00:48:19.887355 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/28-00:48:19.887522 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 34282.3 total, 600.0 interval
+Cumulative writes: 4100 writes, 0 keys, 4100 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 4100 writes, 0 syncs, 4100.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 81 writes, 0 keys, 81 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 81 writes, 0 syncs, 81.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/28-00:58:19.887776 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/28-00:58:19.887962 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 34882.3 total, 600.0 interval
+Cumulative writes: 4180 writes, 0 keys, 4180 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 4180 writes, 0 syncs, 4180.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/28-01:08:19.888068 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/28-01:08:19.888152 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 35482.3 total, 600.0 interval
+Cumulative writes: 4261 writes, 0 keys, 4261 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 4261 writes, 0 syncs, 4261.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 81 writes, 0 keys, 81 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 81 writes, 0 syncs, 81.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/28-01:18:19.888686 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/28-01:18:19.888943 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 36082.3 total, 600.0 interval
+Cumulative writes: 4341 writes, 0 keys, 4341 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 4341 writes, 0 syncs, 4341.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/28-01:28:19.889239 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/28-01:28:19.889540 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 36682.3 total, 600.0 interval
+Cumulative writes: 4421 writes, 0 keys, 4421 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 4421 writes, 0 syncs, 4421.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/28-01:38:19.889637 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/28-01:38:19.889741 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 37282.3 total, 600.0 interval
+Cumulative writes: 4501 writes, 0 keys, 4501 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 4501 writes, 0 syncs, 4501.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/28-01:48:19.890796 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/28-01:48:19.891085 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 37882.3 total, 600.0 interval
+Cumulative writes: 4581 writes, 0 keys, 4581 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 4581 writes, 0 syncs, 4581.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+
+** Compaction Stats [default] **
+Level    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  L0      1/0    1.44 KB   0.2      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Sum      1/0    1.44 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+ Int      0/0    0.00 KB   0.0      0.0     0.0      0.0       0.0      0.0       0.0   0.0      0.0      0.0      0.00              0.00         0    0.000       0      0       0.0       0.0
+
+** Compaction Stats [default] **
+Priority    Files   Size     Score Read(GB)  Rn(GB) Rnp1(GB) Write(GB) Wnew(GB) Moved(GB) W-Amp Rd(MB/s) Wr(MB/s) Comp(sec) CompMergeCPU(sec) Comp(cnt) Avg(sec) KeyIn KeyDrop Rblob(GB) Wblob(GB)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Blob file count: 0, total size: 0.0 GB, garbage size: 0.0 GB, space amp: 0.0
+
+Uptime(secs): 37882.3 total, 4800.0 interval
+Flush(GB): cumulative 0.000, interval 0.000
+AddFile(GB): cumulative 0.000, interval 0.000
+AddFile(Total Files): cumulative 0, interval 0
+AddFile(L0 Files): cumulative 0, interval 0
+AddFile(Keys): cumulative 0, interval 0
+Cumulative compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Interval compaction: 0.00 GB write, 0.00 MB/s write, 0.00 GB read, 0.00 MB/s read, 0.0 seconds
+Stalls(count): 0 level0_slowdown, 0 level0_slowdown_with_compaction, 0 level0_numfiles, 0 level0_numfiles_with_compaction, 0 stop for pending_compaction_bytes, 0 slowdown for pending_compaction_bytes, 0 memtable_compaction, 0 memtable_slowdown, interval 0 total count
+Block cache LRUCache@0x7f9e01e01150#19 capacity: 8.00 MB usage: 0.72 KB table_size: 256 occupancy: 87 collections: 59 last_copies: 0 last_secs: 9e-06 secs_since: 0
+Block cache entry stats(count,size,portion): DataBlock(1,0.55 KB,0.00671148%) Misc(1,0.00 KB,0%)
+
+** File Read Latency Histogram By Level [default] **
+2025/10/28-01:58:19.891148 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/28-01:58:19.892151 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 38482.3 total, 600.0 interval
+Cumulative writes: 4661 writes, 0 keys, 4661 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 4661 writes, 0 syncs, 4661.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/28-02:08:19.892282 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/28-02:08:19.892444 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 39082.3 total, 600.0 interval
+Cumulative writes: 4741 writes, 0 keys, 4741 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 4741 writes, 0 syncs, 4741.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/28-02:18:19.892554 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/28-02:18:19.892796 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 39682.3 total, 600.0 interval
+Cumulative writes: 4821 writes, 0 keys, 4821 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 4821 writes, 0 syncs, 4821.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/28-02:28:19.892895 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/28-02:28:19.893031 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 40282.3 total, 600.0 interval
+Cumulative writes: 4901 writes, 0 keys, 4901 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 4901 writes, 0 syncs, 4901.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/28-02:38:19.894828 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/28-02:38:19.895164 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 40882.3 total, 600.0 interval
+Cumulative writes: 4981 writes, 0 keys, 4981 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 4981 writes, 0 syncs, 4981.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
+2025/10/28-02:48:19.895438 57 [db/db_impl/db_impl.cc:1117] ------- DUMPING STATS -------
+2025/10/28-02:48:19.895706 57 [db/db_impl/db_impl.cc:1118] 
+** DB Stats **
+Uptime(secs): 41482.3 total, 600.0 interval
+Cumulative writes: 5061 writes, 0 keys, 5061 commit groups, 1.0 writes per commit group, ingest: 0.00 GB, 0.00 MB/s
+Cumulative WAL: 5061 writes, 0 syncs, 5061.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Cumulative stall: 00:00:0.000 H:M:S, 0.0 percent
+Interval writes: 80 writes, 0 keys, 80 commit groups, 1.0 writes per commit group, ingest: 0.00 MB, 0.00 MB/s
+Interval WAL: 80 writes, 0 syncs, 80.00 writes per sync, written: 0.00 GB, 0.00 MB/s
+Interval stall: 00:00:0.000 H:M:S, 0.0 percent
