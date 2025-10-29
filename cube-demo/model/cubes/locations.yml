@@ -34,7 +34,3 @@ cubes:
       - name: location_age_months
         sql: "ROUND((CURRENT_DATE - opened_date::date) / 30.0, 1)"
         type: number
-
-    measures:
-      - name: count
-        type: count

@@ -1,0 +1,40 @@
+views:
+  - name: repeat_bookings
+    title: Patient Retention & Repeat Bookings
+    description: Analyze repeat patient behavior. Calculate repeat rate as count / unique_patients
+    
+    cubes:
+      - join_path: appointments
+        includes:
+          - count
+          - unique_patients
+          - total_revenue
+          - revenue_per_appointment
+          - appointment_date
+      
+      - join_path: appointments.services
+        prefix: true
+        includes:
+          - service_name
+          - category
+          - price_tier
+      
+      - join_path: appointments.providers
+        prefix: true
+        includes:
+          - provider_name
+          - role
+      
+      - join_path: appointments.locations
+        prefix: true
+        includes:
+          - location_name
+          - city
+      
+      - join_path: appointments.patients
+        prefix: true
+        includes:
+          - age_group
+          - gender
+          - referral_channel
+          - first_visit_date

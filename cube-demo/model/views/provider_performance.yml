@@ -1,0 +1,102 @@
+views:
+  - name: provider_performance
+    title: Provider Performance & Capacity
+    description: >
+      Provider-level metrics for capacity planning, efficiency analysis, and
+      service mix optimization. Use this view to answer:
+      - Which providers are underutilized?
+      - What's the revenue per provider hour?
+      - Which providers drive repeat bookings?
+      - Provider efficiency by service category
+    
+    cubes:
+      # Root: Start with providers
+      - join_path: providers
+        includes:
+          - provider_name
+          - role
+          - specialties
+      
+      # Join to appointments through providers
+      - join_path: providers.appointments
+        prefix: true
+        includes:
+          - count
+          - total_revenue
+          - avg_revenue
+          - unique_patients
+          - revenue_per_appointment
+          - total_units
+          - avg_units
+          - provider_utilization_hours
+          - revenue_per_provider_hour
+          - completion_rate
+          - no_show_count
+          - appointment_date
+      
+      # Join to services through appointments
+      - join_path: providers.appointments.services
+        prefix: true
+        includes:
+          - service_name
+          - category
+          - price_tier
+          - duration_minutes
+      
+      # Join to locations through appointments
+      - join_path: providers.appointments.locations
+        prefix: true
+        includes:
+          - location_name
+          - city
+          - state
+          - location_age_months
+      
+      # Join to patients through appointments for demographics
+      - join_path: providers.appointments.patients
+        prefix: true
+        includes:
+          - age_group
+          - gender
+          - referral_channel
+    
+    folders:
+      - name: Provider Details
+        includes:
+          - provider_name
+          - role
+          - specialties
+      
+      - name: Volume & Capacity
+        includes:
+          - appointments_count
+          - appointments_unique_patients
+          - appointments_provider_utilization_hours
+          - appointments_no_show_count
+          - appointments_completion_rate
+      
+      - name: Revenue & Efficiency
+        includes:
+          - appointments_total_revenue
+          - appointments_avg_revenue
+          - appointments_revenue_per_appointment
+          - appointments_revenue_per_provider_hour
+      
+      - name: Service Mix
+        includes:
+          - services_service_name
+          - services_category
+          - services_price_tier
+          - services_duration_minutes
+      
+      - name: Location Context
+        includes:
+          - locations_location_name
+          - locations_city
+          - locations_state
+      
+      - name: Patient Demographics
+        includes:
+          - patients_age_group
+          - patients_gender
+          - patients_referral_channel

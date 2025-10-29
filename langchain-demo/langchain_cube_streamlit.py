@@ -1,5 +1,5 @@
 """
-Medspa Business Intelligence - Owner Dashboard
+Medspa Business Intelligence - Owner Dashboard (Views-Powered)
 """
 import os
 import json
@@ -21,6 +21,33 @@ ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
 
 st.set_page_config(page_title="Medspa Business Intelligence", layout="wide")
 
+# View definitions for routing
+VIEW_PATTERNS = {
+    'service_performance': [
+        'service', 'revenue by service', 'profitable service', 'service category',
+        'service revenue', 'service performance', 'cac', 'customer acquisition cost'
+    ],
+    'provider_performance': [
+        'provider', 'underutilized', 'revenue per hour', 'provider capacity',
+        'provider efficiency', 'staff', 'utilization'
+    ],
+    'campaign_roi': [
+        'campaign', 'marketing', 'roas', 'roi', 'ad spend', 'marketing channel',
+        'marketing budget', 'cost per acquisition'
+    ],
+    'patient_analytics': [
+        'patient', 'customer', 'clv', 'lifetime value', 'demographic',
+        'age group', 'gender', 'referral', 'retention'
+    ],
+    'location_performance': [
+        'location', 'city', 'office', 'branch', 'geographic'
+    ],
+    'repeat_bookings': [
+        'repeat', 'return', 'comeback', 'retention rate', 'loyal',
+        'visits per patient', 'repeat customer'
+    ]
+}
+
 
 @st.cache_resource
 def load_vectorstore():
@@ -32,17 +59,46 @@ def load_vectorstore():
     response = requests.get(f"{CUBE_API_URL}/cubejs-api/v1/meta")
     meta = response.json()
     
+    # Known view names
+    view_names = {'service_performance', 'provider_performance', 'campaign_roi',
+                  'patient_analytics', 'location_performance', 'repeat_bookings'}
+    
     documents = []
+    
     for cube in meta.get('cubes', []):
+        # Only index views, not cubes
+        if cube['name'] not in view_names:
+            continue
+        
+        # Add view description
+        documents.append(Document(
+            page_content=f"{cube.get('title', cube['name'])} - {cube.get('description', '')}",
+            metadata={
+                'view_name': cube['name'],
+                'type': 'view_description'
+            }
+        ))
+        
+        # Add measures
         for measure in cube.get('measures', []):
             documents.append(Document(
                 page_content=f"{measure.get('title', measure['name'])} {measure.get('description', '')}",
-                metadata={'table_name': cube['name'], 'column_name': measure['name'], 'column_member_type': 'measure'}
+                metadata={
+                    'view_name': cube['name'],
+                    'member_name': measure['name'],
+                    'member_type': 'measure'
+                }
             ))
+        
+        # Add dimensions
         for dimension in cube.get('dimensions', []):
             documents.append(Document(
                 page_content=f"{dimension.get('title', dimension['name'])} {dimension.get('description', '')}",
-                metadata={'table_name': cube['name'], 'column_name': dimension['name'], 'column_member_type': 'dimension'}
+                metadata={
+                    'view_name': cube['name'],
+                    'member_name': dimension['name'],
+                    'member_type': 'dimension'
+                }
             ))
     
     vectorstore = Chroma.from_documents(documents=documents, embedding=embeddings, persist_directory="./chroma_db")
@@ -54,59 +110,105 @@ def get_llm():
     return ChatAnthropic(model="claude-sonnet-4-5-20250929", temperature=0, api_key=ANTHROPIC_API_KEY)
 
 
+def identify_view(question: str, vectorstore) -> str:
+    """Identify which view to use based on question"""
+    # First try pattern matching
+    question_lower = question.lower()
+    for view_name, patterns in VIEW_PATTERNS.items():
+        if any(pattern in question_lower for pattern in patterns):
+            return view_name
+    
+    # Fall back to semantic search on view descriptions
+    view_docs = vectorstore.similarity_search(
+        question, 
+        k=1, 
+        filter={'type': 'view_description'}
+    )
+    
+    if view_docs:
+        return view_docs[0].metadata['view_name']
+    
+    # Default to service_performance
+    return 'service_performance'
+
+
 def generate_cube_query(question: str, vectorstore, llm) -> dict:
-    """Generate Cube query from business question"""
-    column_docs = vectorstore.similarity_search(question, k=25)
+    """Generate Cube query using views"""
     
-    measures = [doc.metadata['column_name'] for doc in column_docs if doc.metadata.get('column_member_type') == 'measure'][:15]
-    dimensions = [doc.metadata['column_name'] for doc in column_docs if doc.metadata.get('column_member_type') == 'dimension'][:15]
+    # Identify which view to use
+    view_name = identify_view(question, vectorstore)
     
-    prompt = f"""Generate Cube JSON query for this medspa business question: "{question}"
+    # Get relevant members from that view
+    member_docs = vectorstore.similarity_search(
+        question,
+        k=25,
+        filter={'view_name': view_name}
+    )
+    
+    measures = [doc.metadata['member_name'] for doc in member_docs 
+                if doc.metadata.get('member_type') == 'measure'][:12]
+    dimensions = [doc.metadata['member_name'] for doc in member_docs 
+                  if doc.metadata.get('member_type') == 'dimension'][:12]
+    
+    # View-specific guidance
+    view_guidance = {
+        'service_performance': """
+- For revenue: use appointments_total_revenue, appointments_revenue_per_appointment
+- For volume: use appointments_count, appointments_unique_patients
+- For CAC/marketing: include campaigns_campaign_name, campaigns_total_budget
+- Group by: service_name, service_category, service_price_tier""",
+        
+        'provider_performance': """
+- For capacity: use appointments_provider_utilization_hours, appointments_revenue_per_provider_hour
+- For volume: use appointments_count, appointments_unique_patients
+- Group by: provider_name, provider_role, services_category""",
+        
+        'campaign_roi': """
+- For ROI: use roi_percentage, roas, cost_per_acquisition (calculated in view)
+- For revenue: use appointments_total_revenue, campaigns_total_budget
+- Group by: campaign_name, channel, channel_group""",
+        
+        'patient_analytics': """
+- For CLV: use appointments_avg_patient_clv if available, otherwise appointments_total_revenue / appointments_unique_patients
+- For behavior: use appointments_count, appointments_unique_services
+- Group by: age_group, gender, referral_channel""",
+        
+        'location_performance': """
+- For performance: use appointments_total_revenue, appointments_count
+- For capacity: use appointments_provider_utilization_hours
+- Group by: location_name, city, state""",
+        
+        'repeat_bookings': """
+- ALWAYS include both count AND unique_patients
+- Calculate repeat rate: count / unique_patients
+- Group by: services_service_name, providers_provider_name, patients_age_group"""
+    }
+    
+    prompt = f"""Generate Cube JSON query for: "{question}"
 
-Available measures: {", ".join(measures)}
-Available dimensions: {", ".join(dimensions)}
+VIEW: {view_name}
+AVAILABLE MEASURES: {", ".join(measures)}
+AVAILABLE DIMENSIONS: {", ".join(dimensions)}
 
-**BUSINESS QUESTION PATTERNS:**
+VIEW-SPECIFIC GUIDANCE:
+{view_guidance.get(view_name, '')}
 
-Revenue Questions → appointments cube with revenue measures
-- "top revenue services" → appointments.total_revenue by appointments.service_name
-- "revenue by location" → appointments.total_revenue by appointments.location_name
-- "revenue trends" → appointments.total_revenue by appointments.appointment_date
+RULES:
+- Member names are prefixed (e.g., "appointments_count", "services_service_name")
+- Use exact member names from AVAILABLE lists
+- Add order: [{{"id": "measure_name", "desc": true}}] for rankings
+- Add limit: 20 for top-N queries
+- For time trends, include time dimension with dateRange filter
 
-Marketing ROI → campaigns cube or appointments with campaign dimensions
-- "marketing ROI" → campaigns.roi, campaigns.roas by campaigns.campaign_name
-- "best marketing channels" → appointments.total_revenue by appointments.campaign_channel
-- "cost per customer" → appointments.unique_patients + appointments with campaign dimensions
-
-Provider Performance → appointments cube with provider dimensions
-- "top providers" → appointments.total_revenue by appointments.provider_name
-- "provider efficiency" → appointments.revenue_per_provider_hour by appointments.provider_name
-- "underutilized staff" → appointments.count by appointments.provider_name, order asc
-
-Customer Behavior → appointments cube with patient dimensions
-- "repeat customers" → appointments.count and appointments.unique_patients by dimension
-- "customer demographics" → appointments by appointments.patient_age_group, patient_gender
-- "customer lifetime value" → appointments.avg_patient_clv by dimension
-
-Service Portfolio → services cube or appointments by service
-- "most profitable services" → appointments.total_revenue by appointments.service_name
-- "service adoption" → appointments.count by appointments.service_name
-- "service combinations" → appointments by service_name and patient_id patterns
-
-Operational Efficiency → appointments cube
-- "capacity utilization" → appointments.provider_utilization_hours by location/provider
-- "no-show rates" → appointments.no_show_count and appointments.count
-- "discount impact" → appointments.total_discount by dimension
-
-**RULES:**
-- Always include ORDER BY for rankings (desc for top performers, asc for underperformers)
-- Add LIMIT 20 for list queries
-- For "compare" questions, include multiple dimensions
-- For trends, include time dimension with granularity
-- Never use subquery dimensions like patients.lifetime_value
-- Use appointments.revenue_per_appointment for fair comparisons
-
-Return ONLY valid JSON:"""
+Return ONLY valid JSON:
+{{
+  "measures": ["view.measure1"],
+  "dimensions": ["view.dimension1"],
+  "order": {{
+    "measure1": "desc"
+  }},
+  "limit": 20
+}}"""
     
     response = llm.invoke(prompt)
     query_str = response.content.strip().replace('```json', '').replace('```', '').strip()
@@ -198,55 +300,30 @@ def suggest_followups(question: str, df: pd.DataFrame) -> list:
     has_service = any('service' in col.lower() for col in df.columns)
     has_location = any('location' in col.lower() for col in df.columns)
     has_campaign = any('campaign' in col.lower() for col in df.columns)
-    has_revenue = any('revenue' in col.lower() for col in df.columns)
     
-    # Revenue-focused drill-downs
     if 'revenue' in question.lower():
         if has_service:
             suggestions.append("Which marketing campaigns drove these service revenues?")
-            suggestions.append("How many customers purchased these services?")
-        if has_location:
-            suggestions.append("Which providers generate the most revenue at each location?")
         if has_provider:
-            suggestions.append("What services do these providers offer most?")
+            suggestions.append("Which providers generate the most revenue at each location?")
     
-    # Marketing ROI drill-downs
-    if any(kw in question.lower() for kw in ['campaign', 'marketing', 'roi', 'roas', 'cac']):
+    if any(kw in question.lower() for kw in ['campaign', 'marketing', 'roi']):
         suggestions.append("Which services had the best return from these campaigns?")
         suggestions.append("How do these campaigns perform across different locations?")
-        if not has_service:
-            suggestions.append("What was the revenue by service for these campaigns?")
     
-    # Provider performance drill-downs
     if has_provider:
         if 'top' in question.lower() or 'best' in question.lower():
             suggestions.append("Do these providers have capacity for more appointments?")
-            suggestions.append("What customer demographics do these providers serve?")
-        elif 'underutilized' in question.lower() or 'low' in question.lower():
+        elif 'underutilized' in question.lower():
             suggestions.append("What high-revenue services could these providers offer?")
-            suggestions.append("Are these providers at underperforming locations?")
     
-    # Service portfolio drill-downs
     if has_service:
         suggestions.append("Which providers should we train on these services?")
-        suggestions.append("What customer segments purchase these services?")
-        if not has_location:
-            suggestions.append("Which locations should expand these service offerings?")
-    
-    # Location drill-downs
-    if has_location:
-        suggestions.append("Which services are underperforming at each location?")
-        suggestions.append("How does provider utilization compare across locations?")
-    
-    # Customer behavior drill-downs
-    if any(kw in question.lower() for kw in ['customer', 'patient', 'demographic']):
-        suggestions.append("Which services do these customer segments prefer?")
-        suggestions.append("What marketing channels reach these customers best?")
     
     return suggestions[:3]
 
 
-# UI
+# UI - Keep existing layout
 st.title("🏥 Medspa Business Intelligence")
 
 if not ANTHROPIC_API_KEY:
@@ -262,7 +339,7 @@ if 'query_history' not in st.session_state:
 if 'current_view_idx' not in st.session_state:
     st.session_state.current_view_idx = -1
 
-# Sidebar
+# Sidebar - Keep existing sidebar structure
 with st.sidebar:
     st.header("📊 Business Analysis Guides")
     
@@ -272,13 +349,6 @@ with st.sidebar:
 - What are my top revenue services?
 - Which locations generate the most revenue?
 - Which providers are most productive?
-- Are there seasonal revenue patterns?
-
-**Strategic Actions:**
-- Identify services to promote more heavily
-- Allocate staff to high-demand services
-- Optimize pricing based on demand
-- Plan inventory for seasonal peaks
 
 **Example:** "Show me revenue by service category over the last 6 months"
 """)
@@ -289,30 +359,16 @@ with st.sidebar:
 - Which marketing channels give the best ROI?
 - What does it cost to acquire a customer?
 - Which campaigns drive the most revenue?
-- Are certain services better for customer acquisition?
-
-**Strategic Actions:**
-- Shift budget to high-ROI channels
-- Identify services to feature in campaigns
-- Target demographics with proven conversion
-- Stop underperforming campaigns
 
 **Example:** "What's the ROI for each marketing campaign?"
 """)
     
-    with st.expander("👥 Customer Value & Retention"):
+    with st.expander("💥 Customer Value & Retention"):
         st.markdown("""
 **Key Questions:**
 - Do customers come back after their first visit?
 - Which services lead to repeat business?
 - What's the lifetime value of different customer segments?
-- Which providers retain customers best?
-
-**Strategic Actions:**
-- Promote services that drive repeat visits
-- Train staff on retention best practices
-- Target high-value customer segments
-- Create loyalty programs for valuable services
 
 **Example:** "Show customer return rate by provider and service"
 """)
@@ -322,33 +378,9 @@ with st.sidebar:
 **Key Questions:**
 - Are my providers fully utilized?
 - Where am I giving unnecessary discounts?
-- Which locations are underperforming?
 - What's my no-show rate costing me?
 
-**Strategic Actions:**
-- Balance workload across providers
-- Reduce discount dependency
-- Improve underperforming locations
-- Implement no-show policies
-
 **Example:** "Show provider utilization and revenue per hour by location"
-""")
-    
-    with st.expander("📈 Service Portfolio Optimization"):
-        st.markdown("""
-**Key Questions:**
-- Which services should I expand?
-- What services aren't profitable?
-- Do certain services work well together?
-- Should I add new service categories?
-
-**Strategic Actions:**
-- Expand high-margin services
-- Cross-sell complementary services
-- Consider discontinuing low performers
-- Train staff on profitable services
-
-**Example:** "Compare profit margins across service categories"
 """)
     
     st.divider()
@@ -366,19 +398,12 @@ with st.sidebar:
             "Show revenue by campaign and service"
         ],
         "Customer Insights": [
-            "What's the average customer lifetime value by age group?",
             "Which services have the highest customer return rate?",
             "Show customer demographics for my top services"
         ],
         "Operations": [
             "Which providers are underutilized?",
-            "What's my no-show rate by location?",
-            "How much revenue am I losing to discounts?"
-        ],
-        "Service Portfolio": [
-            "Which service categories generate the most revenue?",
-            "What services do high-value customers purchase?",
-            "Show service adoption rates by location"
+            "What's my no-show rate by location?"
         ]
     }
     
@@ -389,7 +414,7 @@ with st.sidebar:
                 st.session_state.selected_question = q
                 st.rerun()
 
-# Query history navigation
+# Query history navigation - Keep existing
 if len(st.session_state.query_history) > 0:
     st.subheader("📜 Analysis History")
     col1, col2, col3 = st.columns([3, 1, 1])
@@ -417,7 +442,7 @@ question = st.text_input("Ask a business question:",
                          value=st.session_state.get('selected_question', ''),
                          placeholder="What are my top revenue services?")
 
-# Show cached result
+# Show cached result - Keep existing
 if st.session_state.current_view_idx >= 0 and st.session_state.current_view_idx < len(st.session_state.query_history):
     cached = st.session_state.query_history[st.session_state.current_view_idx]
     
@@ -444,7 +469,6 @@ if st.session_state.current_view_idx >= 0 and st.session_state.current_view_idx 
     st.subheader("💡 Business Analysis")
     st.markdown(cached['analysis'])
     
-    # Follow-ups
     suggestions = suggest_followups(cached['question'], cached['df'])
     if suggestions:
         st.subheader("🔍 Dig Deeper")
@@ -454,7 +478,7 @@ if st.session_state.current_view_idx >= 0 and st.session_state.current_view_idx 
                 st.session_state.current_view_idx = -1
                 st.rerun()
 
-# Execute new query
+# Execute new query - Keep existing structure
 elif question:
     with st.spinner("Analyzing your business data..."):
         try:
@@ -488,7 +512,6 @@ elif question:
                     analysis = generate_insights(question, df, cube_query, llm)
                     st.markdown(analysis)
                 
-                # Follow-ups
                 suggestions = suggest_followups(question, df)
                 if suggestions:
                     st.subheader("🔍 Dig Deeper")

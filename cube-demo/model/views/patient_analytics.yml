@@ -1,0 +1,52 @@
+views:
+  - name: patient_analytics
+    title: Patient Behavior & Demographics
+    description: Patient-level analytics and demographics
+    
+    cubes:
+      - join_path: patients
+        includes:
+          - age_group
+          - gender
+          - zip_code
+          - first_visit_date
+          - referral_source
+          - referral_channel
+      
+      - join_path: patients.appointments
+        prefix: true
+        includes:
+          - count
+          - total_revenue
+          - avg_revenue
+          - revenue_per_appointment
+          - unique_services
+          - has_discount
+          - basket_size
+          - appointment_date
+      
+      - join_path: patients.appointments.services
+        prefix: true
+        includes:
+          - service_name
+          - category
+          - price_tier
+      
+      - join_path: patients.appointments.providers
+        prefix: true
+        includes:
+          - provider_name
+          - role
+      
+      - join_path: patients.appointments.locations
+        prefix: true
+        includes:
+          - location_name
+          - city
+      
+      - join_path: patients.appointments.campaigns
+        prefix: true
+        includes:
+          - campaign_name
+          - channel
+          - channel_group

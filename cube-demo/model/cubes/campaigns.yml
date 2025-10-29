@@ -4,6 +4,11 @@ cubes:
     data_source: default
     public: true
 
+    joins:
+      - name: appointments
+        sql: "{CUBE}.campaign_id = {appointments.campaign_id}"
+        relationship: one_to_many
+
     dimensions:
       - name: campaign_id
         sql: campaign_id
@@ -42,47 +47,6 @@ cubes:
         type: number
 
     measures:
-      - name: count
-        type: count
-        
       - name: total_budget
         sql: budget
         type: sum
-        drill_members:
-          - campaign_name
-          - channel
-          - budget
-        
-      # Campaign revenue (calculated via SQL subquery)
-      - name: total_campaign_revenue
-        sql: |
-          (SELECT COALESCE(SUM(a.revenue), 0)
-           FROM medspa.appointments a 
-           WHERE a.campaign_id = {CUBE}.campaign_id 
-           AND a.status = 'Completed')
-        type: number
-        
-      - name: unique_patients
-        sql: |
-          (SELECT COUNT(DISTINCT a.patient_id)
-           FROM medspa.appointments a 
-           WHERE a.campaign_id = {CUBE}.campaign_id 
-           AND a.status = 'Completed')
-        type: number
-        
-      # Marketing ROI metrics
-      - name: roi
-        sql: "({total_campaign_revenue} - {total_budget}) / NULLIF({total_budget}, 0) * 100"
-        type: number
-        format: percent
-        title: "Return on Investment %"
-        
-      - name: roas
-        sql: "{total_campaign_revenue} / NULLIF({total_budget}, 0)"
-        type: number
-        title: "Return on Ad Spend"
-        
-      - name: cost_per_acquisition
-        sql: "{total_budget} / NULLIF({unique_patients}, 0)"
-        type: number
-        title: "Cost per Customer"

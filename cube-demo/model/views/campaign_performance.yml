@@ -1,0 +1,59 @@
+views:
+  - name: campaign_roi
+    title: Marketing Campaign ROI Analysis
+    description: Campaign-level marketing performance metrics
+    
+    cubes:
+      - join_path: campaigns
+        includes:
+          - campaign_name
+          - channel
+          - channel_group
+          - start_date
+          - end_date
+          - budget
+          - total_budget
+      
+      - join_path: campaigns.appointments
+        prefix: true
+        includes:
+          - count
+          - unique_patients
+          - total_revenue
+          - avg_revenue
+          - revenue_per_appointment
+          - appointment_date
+      
+      - join_path: campaigns.appointments.services
+        prefix: true
+        includes:
+          - service_name
+          - category
+          - price_tier
+      
+      - join_path: campaigns.appointments.locations
+        prefix: true
+        includes:
+          - location_name
+          - city
+      
+      - join_path: campaigns.appointments.patients
+        prefix: true
+        includes:
+          - age_group
+          - gender
+          - referral_channel
+    
+    measures:
+      - name: roi_percentage
+        sql: "({appointments.total_revenue} - {campaigns.total_budget}) / NULLIF({campaigns.total_budget}, 0) * 100"
+        type: number
+        format: percent
+      
+      - name: roas
+        sql: "{appointments.total_revenue} / NULLIF({campaigns.total_budget}, 0)"
+        type: number
+      
+      - name: cac
+        sql: "{campaigns.total_budget} / NULLIF({appointments.unique_patients}, 0)"
+        type: number

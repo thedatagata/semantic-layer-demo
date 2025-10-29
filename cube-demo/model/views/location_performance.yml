@@ -1,0 +1,116 @@
+views:
+  - name: location_performance
+    title: Location Performance & Operations
+    description: >
+      Location-level operational metrics for multi-location management.
+      Use this view to answer:
+      - Which locations are most profitable?
+      - Provider capacity by location
+      - Service mix by location
+      - Patient demographics by location
+    
+    cubes:
+      # Root: Start with locations
+      - join_path: locations
+        includes:
+          - location_name
+          - city
+          - state
+          - opened_date
+          - location_age_months
+      
+      # Join to appointments through locations
+      - join_path: locations.appointments
+        prefix: true
+        includes:
+          - count
+          - total_revenue
+          - avg_revenue
+          - unique_patients
+          - revenue_per_appointment
+          - unique_services
+          - provider_utilization_hours
+          - revenue_per_provider_hour
+          - completion_rate
+          - no_show_count
+          - appointment_date
+      
+      # Join to services through appointments
+      - join_path: locations.appointments.services
+        prefix: true
+        includes:
+          - service_name
+          - category
+          - price_tier
+      
+      # Join to providers through appointments
+      - join_path: locations.appointments.providers
+        prefix: true
+        includes:
+          - provider_name
+          - role
+      
+      # Join to patients through appointments for demographics
+      - join_path: locations.appointments.patients
+        prefix: true
+        includes:
+          - age_group
+          - gender
+          - referral_channel
+      
+      # Join to campaigns through appointments
+      - join_path: locations.appointments.campaigns
+        prefix: true
+        includes:
+          - campaign_name
+          - channel
+          - channel_group
+    
+    folders:
+      - name: Location Details
+        includes:
+          - location_name
+          - city
+          - state
+          - opened_date
+          - location_age_months
+      
+      - name: Performance Metrics
+        includes:
+          - appointments_count
+          - appointments_total_revenue
+          - appointments_avg_revenue
+          - appointments_revenue_per_appointment
+          - appointments_unique_patients
+          - appointments_completion_rate
+          - appointments_no_show_count
+      
+      - name: Capacity Metrics
+        includes:
+          - appointments_provider_utilization_hours
+          - appointments_revenue_per_provider_hour
+      
+      - name: Service Mix
+        includes:
+          - appointments_unique_services
+          - services_service_name
+          - services_category
+          - services_price_tier
+      
+      - name: Provider Mix
+        includes:
+          - providers_provider_name
+          - providers_role
+      
+      - name: Patient Demographics
+        includes:
+          - appointments_unique_patients
+          - patients_age_group
+          - patients_gender
+          - patients_referral_channel
+      
+      - name: Campaign Performance
+        includes:
+          - campaigns_campaign_name
+          - campaigns_channel
+          - campaigns_channel_group

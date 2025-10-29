@@ -1,0 +1,51 @@
+views:
+  - name: service_performance
+    title: Service Performance Analysis
+    description: Service-level metrics with appointment volume and revenue
+    
+    cubes:
+      - join_path: services
+        includes:
+          - service_name
+          - category
+          - price_tier
+          - base_price
+          - duration_minutes
+      
+      - join_path: services.appointments
+        prefix: true
+        includes:
+          - count
+          - unique_patients
+          - unique_services
+          - total_revenue
+          - avg_revenue
+          - revenue_per_appointment
+          - gross_revenue
+          - total_units
+          - avg_units
+          - avg_discount
+          - total_discount
+          - completion_rate
+          - no_show_count
+          - appointment_date
+      
+      - join_path: services.appointments.campaigns
+        prefix: true
+        includes:
+          - campaign_name
+          - channel
+          - channel_group
+          - total_budget
+      
+      - join_path: services.appointments.locations
+        prefix: true
+        includes:
+          - location_name
+          - city
+      
+      - join_path: services.appointments.providers
+        prefix: true
+        includes:
+          - provider_name
+          - role

@@ -18,15 +18,15 @@ cubes:
       - name: age_group
         sql: |
           CASE 
-            WHEN EXTRACT(YEAR FROM AGE(CURRENT_DATE, date_of_birth::date)) < 25 THEN '18-24'
-            WHEN EXTRACT(YEAR FROM AGE(CURRENT_DATE, date_of_birth::date)) < 35 THEN '25-34'
-            WHEN EXTRACT(YEAR FROM AGE(CURRENT_DATE, date_of_birth::date)) < 45 THEN '35-44'
-            WHEN EXTRACT(YEAR FROM AGE(CURRENT_DATE, date_of_birth::date)) < 55 THEN '45-54'
-            WHEN EXTRACT(YEAR FROM AGE(CURRENT_DATE, date_of_birth::date)) < 65 THEN '55-64'
+            WHEN DATEDIFF(year, date_of_birth::date, CURRENT_DATE) < 25 THEN '18-24'
+            WHEN DATEDIFF(year, date_of_birth::date, CURRENT_DATE) < 35 THEN '25-34'
+            WHEN DATEDIFF(year, date_of_birth::date, CURRENT_DATE) < 45 THEN '35-44'
+            WHEN DATEDIFF(year, date_of_birth::date, CURRENT_DATE) < 55 THEN '45-54'
+            WHEN DATEDIFF(year, date_of_birth::date, CURRENT_DATE) < 65 THEN '55-64'
             ELSE '65+'
           END
         type: string
-        
+
       - name: gender
         sql: gender
         type: string
@@ -54,47 +54,3 @@ cubes:
             ELSE 'Other'
           END
         type: string
-      
-      # Subquery dimensions
-      - name: lifetime_value
-        sql: "{appointments.total_revenue}"
-        type: number
-        sub_query: true
-        
-      - name: total_appointments
-        sql: "{appointments.count}"
-        type: number
-        sub_query: true
-        
-      - name: unique_services
-        sql: "(SELECT COUNT(DISTINCT service_id) FROM medspa.appointments WHERE patient_id = {CUBE}.patient_id AND status = 'Completed')"
-        type: number
-        
-      - name: unique_providers
-        sql: "(SELECT COUNT(DISTINCT provider_id) FROM medspa.appointments WHERE patient_id = {CUBE}.patient_id AND status = 'Completed')"
-        type: number
-
-    measures:
-      - name: count
-        sql: patient_id
-        type: count_distinct
-        
-      - name: avg_lifetime_value
-        sql: "{lifetime_value}"
-        type: avg
-        
-      - name: total_lifetime_value
-        sql: "{lifetime_value}"
-        type: sum
-        
-      - name: avg_appointments
-        sql: "{total_appointments}"
-        type: avg
-        
-      - name: avg_services
-        sql: "{unique_services}"
-        type: avg
-        
-      - name: avg_providers
-        sql: "{unique_providers}"
-        type: avg

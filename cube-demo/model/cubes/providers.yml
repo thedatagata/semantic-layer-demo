@@ -26,7 +26,3 @@ cubes:
       - name: specialties
         sql: specialties
         type: string
-
-    measures:
-      - name: count
-        type: count
